@@ -1,0 +1,20 @@
+:root {
+  --color-paper: #f4f0e8;
+  --color-paper-2: #ebe3d8;
+  --color-ink: #211720;
+  --color-muted: #5d4d55;
+  --color-rule: #9b8891;
+  --color-field: #e4f575;
+  --color-accent: #f5d2e7;
+  --color-accent-ink: var(--color-ink);
+  --color-dark: #291c29;
+  --color-light-muted: #e0d3dc;
+  --color-focus: #8b254f;
+  --color-clear: transparent;
+  --font-display: "Big Shoulders Variable", Impact, sans-serif;
+  --font-body: "Golos Text Variable", system-ui, sans-serif;
+  --container: 83rem;
+  --gutter: clamp(1.1rem, 4.5vw, 4rem);
+  --gap-columns: clamp(1.5rem, 5vw, 5rem);
+  --section-gap: clamp(3.5rem, 8vw, 7rem);
+}
