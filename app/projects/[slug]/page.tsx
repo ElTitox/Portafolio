@@ -58,7 +58,7 @@ export default async function ProjectPage({ params }: Props) {
               height={675}
               sizes="(max-width: 800px) 90vw, 768px"
             />
-            <figcaption><a href={project.cover.credit}>Photo from the RoboRangers project archive</a></figcaption>
+            {project.cover.credit && <figcaption><a href={project.cover.credit}>Photo from the RoboRangers project archive</a></figcaption>}
           </figure>
         )}
         <div className="case-sections">

@@ -1,19 +1,18 @@
 :root {
   color-scheme: dark;
-  --color-background: #0b0b0e;
-  --color-surface: #17171c;
-  --color-raised: #1e1d23;
-  --color-text: #f5f2f2;
-  --color-muted: #b2adb4;
-  --color-border: #353239;
-  --color-accent: #dc475f;
-  --color-accent-hover: #e65a70;
-  --color-network-line: #4a1725;
-  --font-display: "Big Shoulders Variable", Impact, sans-serif;
-  --font-body: "Golos Text Variable", system-ui, sans-serif;
-  --header-height: 4.75rem;
-  --container: 78rem;
-  --gutter: clamp(1.25rem, 5.25vw, 4.5rem);
-  --gap-columns: clamp(1.65rem, 5vw, 5rem);
-  --section-gap: clamp(3.75rem, 7.5vw, 7.5rem);
+  --color-background: #0d0e11;
+  --color-surface: #16181d;
+  --color-raised: #1c1f26;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-text: #f2f2f5;
+  --color-muted: #8e929b;
+  --color-accent: #8b1e24;
+  --color-accent-hover: #a6262d;
+  --color-accent-text: #d18185;
+  --color-glow: rgba(139, 30, 36, 0.16);
+  --font-display: "Anton", "Arial Narrow", sans-serif;
+  --font-body: "Geist Variable", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond Variable", Georgia, serif;
+  --container: 76rem;
+  --gutter: clamp(1.1rem, 4.8vw, 4.4rem);
 }

@@ -2,82 +2,83 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
-import { categories, projects, type Category } from "../../content/portfolio";
+import { ArrowRight, ArrowUpRight, X } from "lucide-react";
+import { flushSync } from "react-dom";
+import { useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
+import { categories, projects, type Category, type Project } from "../../content/portfolio";
 
-const filters = ["All", ...categories] as const;
+const featured = [
+  projects.find(({ slug }) => slug === "autonomous-vehicle"),
+  null,
+  projects.find(({ slug }) => slug === "first-global-2025"),
+];
 const subscribe = () => () => {};
 
 export function ProjectIndex() {
   const [category, setCategory] = useState<Category | "All">("All");
-  const ready = useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false,
-  );
-  const visible =
-    category === "All"
-      ? projects
-      : projects.filter((project) => project.categories.includes(category));
+  const [selected, setSelected] = useState<Project | null>(null);
+  const ready = useSyncExternalStore(subscribe, () => true, () => false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const catalog = useRef<HTMLDetailsElement>(null);
+  const visible = category === "All" ? projects : projects.filter((project) => project.categories.includes(category));
+
+  function preview(event: MouseEvent<HTMLAnchorElement>, project: Project) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !dialog.current?.showModal) return;
+    event.preventDefault();
+    flushSync(() => setSelected(project));
+    dialog.current.showModal();
+  }
 
   return (
     <section className="section projects" id="projects" aria-labelledby="projects-title">
       <span className="legacy-anchor" id="proyectos" aria-hidden="true" />
-      <div className="container section-container">
-        <div className="projects-header">
-          <h2 className="section-title" id="projects-title">Projects</h2>
-          {ready && (
-            <div className="filters" role="group" aria-label="Filter projects">
-              {filters.map((filter) => (
-                <button
-                  key={filter}
-                  type="button"
-                  aria-pressed={filter === category}
-                  onClick={() => setCategory(filter)}
-                >
-                  {filter}
-                </button>
-              ))}
-              <span className="sr-only" role="status">
-                {visible.length} {visible.length === 1 ? "project" : "projects"}
-              </span>
-            </div>
-          )}
-        </div>
-        <ul className="project-list">
+      <div className="section-head">
+        <h2 className="section-heading" id="projects-title">Featured work</h2>
+        <a className="quiet-link" href="#all-projects" onClick={() => { if (catalog.current) catalog.current.open = true; }}>
+          Explore all projects <ArrowRight size={15} aria-hidden="true" />
+        </a>
+      </div>
+      <ul className="project-list">
+        {featured.map((project) => project ? (
+          <li key={project.slug}>
+            <Link className="project-card" href={`/projects/${project.slug}`} onClick={(event) => preview(event, project)}>
+              {project.cover.kind === "photo" && <Image src={project.cover.src} alt="" fill sizes="(max-width: 710px) 92vw, 32vw" />}
+              <div className="project-card-body">
+                <div><h3>{project.slug === "autonomous-vehicle" ? "RoboRangers" : project.title}</h3><p>{project.slug === "autonomous-vehicle" ? "Autonomous vehicle · Arduino" : "Team Panama · Robotics"}</p></div>
+                <span className="project-arrow"><ArrowUpRight size={21} aria-hidden="true" /></span>
+              </div>
+            </Link>
+          </li>
+        ) : <li key="reserved" className="project-reserved" aria-hidden="true" />)}
+      </ul>
+      <details ref={catalog} className="catalog" id="all-projects">
+        <summary>All projects</summary>
+        {ready && <div className="filters" role="group" aria-label="Filter projects">
+          {(["All", ...categories] as const).map((filter) => (
+            <button key={filter} type="button" aria-pressed={category === filter} onClick={() => setCategory(filter)}>{filter}</button>
+          ))}
+        </div>}
+        <ul className="catalog-list">
           {visible.map((project) => (
-            <li key={project.slug}>
-              <Link className="project-card" href={`/projects/${project.slug}`}>
-                {project.cover.kind === "photo" ? (
-                  <div className="project-cover">
-                    <Image
-                      src={project.cover.src}
-                      alt={project.cover.alt}
-                      fill
-                      sizes="(max-width: 640px) 90vw, (max-width: 1080px) 45vw, 488px"
-                    />
-                  </div>
-                ) : (
-                  <div className={`project-cover cover-${project.cover.kind}`} aria-hidden="true">
-                    <div className="cover-type">
-                      <p>{project.cover.title}</p>
-                      <span>{project.cover.caption}</span>
-                    </div>
-                  </div>
-                )}
-                <div className="project-card-body">
-                  <p className="project-context">{project.context}</p>
-                  <h3>{project.title}</h3>
-                  <ul className="project-tags" aria-label="Categories">
-                    {project.categories.map((tag) => <li key={tag}>{tag}</li>)}
-                  </ul>
-                  <p className="project-description">{project.description}</p>
-                </div>
-              </Link>
-            </li>
+            <li key={project.slug}><Link href={`/projects/${project.slug}`} onClick={(event) => preview(event, project)}>
+              <strong>{project.title}</strong><span>{project.context}</span><ArrowUpRight size={18} aria-hidden="true" />
+            </Link></li>
           ))}
         </ul>
-      </div>
+      </details>
+
+      <dialog ref={dialog} className="project-dialog" aria-labelledby="preview-title" onClose={() => setSelected(null)}
+        onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
+        {selected && <div className="dialog-content">
+          <form method="dialog"><button className="project-arrow" aria-label="Close preview"><X size={20} aria-hidden="true" /></button></form>
+          {selected.cover.kind === "photo" && <div className="dialog-image"><Image src={selected.cover.src} alt={selected.cover.alt} fill sizes="(max-width: 640px) 90vw, 540px" /></div>}
+          <p className="micro">{selected.context}</p>
+          <h2 id="preview-title">{selected.title}</h2>
+          <p>{selected.description}</p><p>{selected.role}</p>
+          <p className="dialog-tools">{selected.technologies.join(" · ")}</p>
+          <Link className="button" href={`/projects/${selected.slug}`}>Read case study <ArrowUpRight size={16} aria-hidden="true" /></Link>
+        </div>}
+      </dialog>
     </section>
   );
 }
