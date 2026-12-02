@@ -7,6 +7,7 @@
 }
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
   scrollbar-color: var(--color-border) var(--color-background);
 }
 ::selection {
@@ -71,6 +72,13 @@ button {
   position: relative;
   padding-block: var(--section-gap);
 }
+.section-container {
+  width: min(100%, 70rem);
+}
+.section-title {
+  font-size: clamp(2.2rem, 4.2vw, 3.55rem);
+  text-align: center;
+}
 .legacy-anchor {
   position: absolute;
   inset-block-start: 0;
@@ -85,7 +93,7 @@ button {
   white-space: nowrap;
 }
 .skip-link {
-  position: absolute;
+  position: fixed;
   z-index: 10;
   top: 0.75rem;
   left: 0.75rem;
@@ -94,12 +102,14 @@ button {
 }
 
 .site-header {
-  position: relative;
-  z-index: 1;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--color-background);
   border-bottom: 1px solid var(--color-border);
 }
 .header-inner {
-  min-height: 5rem;
+  min-height: calc(var(--header-height) - 1px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -167,11 +177,12 @@ button {
 .hero-inner {
   display: grid;
   align-items: center;
-  min-height: clamp(34rem, 79svh, 53rem);
-  padding-block: 4.5rem;
+  justify-items: center;
+  min-height: max(34rem, calc(100svh - var(--header-height) - 1px));
+  padding-block: 4.75rem 6.5rem;
 }
 .hero-copy {
-  max-width: 46rem;
+  width: min(100%, 53rem);
 }
 .hero-specialty {
   display: flex;
@@ -190,13 +201,10 @@ button {
   background: currentColor;
 }
 .hero h1 {
-  margin-block: 0.2em 0.23em;
-  font: 840 clamp(5.1rem, 10.4vw, 10rem)/0.89 var(--font-display);
+  margin-block: 0.2em 0.25em;
+  font: 840 clamp(4.9rem, 9.35vw, 9rem)/0.96 var(--font-display);
   letter-spacing: -0.025em;
   text-wrap: initial;
-}
-.hero h1 > span {
-  display: block;
 }
 .hero-intro {
   max-width: 39ch;
@@ -208,6 +216,29 @@ button {
   flex-wrap: wrap;
   gap: 0.6rem;
   margin-top: 1.65rem;
+}
+.hero-scroll {
+  position: absolute;
+  inset-block-end: clamp(1.4rem, 4svh, 2.8rem);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-muted);
+}
+.hero-scroll:hover {
+  border-color: var(--color-muted);
+}
+.hero-scroll span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
 }
 .button {
   display: inline-flex;
@@ -239,17 +270,16 @@ button {
 }
 
 .projects-header {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1.3rem;
-  margin-bottom: 1.8rem;
+  display: grid;
+  justify-items: center;
+  gap: 1.45rem;
+  margin-bottom: clamp(1.8rem, 4vw, 3rem);
 }
 .filters {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 0.45rem;
 }
 .filters button {
@@ -279,14 +309,14 @@ button {
 }
 .project-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1rem, 2vw, 1.55rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.15rem, 3vw, 2rem);
 }
 .project-card {
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  padding: clamp(1.15rem, 2.35vw, 1.8rem);
+  padding: 0.55rem;
   border: 1px solid var(--color-border);
   border-radius: 0.65rem;
   background: var(--color-surface);
@@ -300,21 +330,80 @@ button {
 .project-card:focus-visible {
   outline-color: color-mix(in srgb, var(--color-accent) 85%, var(--color-muted));
 }
+.project-cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.33rem;
+  overflow: hidden;
+}
+.project-cover img {
+  object-fit: cover;
+}
+.cover-competition {
+  background: #1b151b;
+  background-image: repeating-linear-gradient(110deg, transparent 0 2.8rem, #b2adb412 2.8rem calc(2.8rem + 1px));
+}
+.cover-type {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem;
+  text-align: center;
+}
+.cover-type p {
+  font: 790 clamp(2.15rem, 5vw, 4.25rem)/1 var(--font-display);
+}
+.cover-type span {
+  color: var(--color-muted);
+  font-size: 0.84rem;
+}
+.cover-app {
+  background: #101014;
+}
+.cover-app .cover-type {
+  width: min(70%, 14rem);
+  justify-items: start;
+  padding: clamp(0.8rem, 2.1vw, 1.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: 0.55rem;
+  background: var(--color-surface);
+  text-align: start;
+}
+.cover-app .cover-type p {
+  font: 650 clamp(1.15rem, 2.8vw, 1.65rem)/1.25 var(--font-body);
+}
+.cover-app .cover-type::before {
+  grid-row: 2;
+  align-self: center;
+  width: 100%;
+  height: 2.15rem;
+  margin-block: 0.35rem;
+  background:
+    linear-gradient(var(--color-border), var(--color-border)) top / 100% 0.8rem no-repeat,
+    linear-gradient(var(--color-border), var(--color-border)) bottom / 72% 0.8rem no-repeat;
+  content: "";
+}
+.project-card-body {
+  display: grid;
+  align-content: start;
+  padding: clamp(0.8rem, 1.9vw, 1.25rem);
+}
 .project-context {
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.45rem;
   color: var(--color-muted);
   font-size: 0.85rem;
   font-weight: 600;
 }
 .project-description {
-  margin-block: 0.8rem 1.4rem;
+  margin-top: 0.9rem;
   color: var(--color-muted);
 }
 .project-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin-top: auto;
+  margin-top: 0.75rem;
 }
 .project-tags li {
   padding: 0.2rem 0.5rem;
@@ -324,53 +413,26 @@ button {
   font-size: 0.8rem;
 }
 
-.feature {
-  border-block: 1px solid var(--color-border);
-  background: var(--color-surface);
-}
-.feature-inner,
 .profile-inner {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   gap: var(--gap-columns);
+  margin-top: clamp(1.8rem, 4.5vw, 4rem);
 }
-.feature h2,
-.profile h2 {
-  text-wrap: initial;
-}
-.feature-copy > p,
-.profile p {
-  max-width: 52ch;
-  margin-top: 1rem;
+.profile-bio {
+  display: grid;
+  gap: 1rem;
   color: var(--color-muted);
 }
 .text-link {
-  display: inline-block;
-  margin-top: 1.15rem;
+  justify-self: start;
+  color: var(--color-text);
 }
 .text-link,
 .case-study a {
   text-decoration-color: var(--color-muted);
 }
-.results {
-  border-bottom: 1px solid var(--color-border);
-}
-.results > div {
-  display: grid;
-  grid-template-columns: minmax(5rem, 0.6fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 1rem;
-  padding-block: 1.2rem;
-  border-top: 1px solid var(--color-border);
-}
-.results dt {
-  font: 800 clamp(2.4rem, 5vw, 4.8rem)/1 var(--font-display);
-}
-.results dd {
-  max-width: 34ch;
-}
-
 .skill-list {
   border-top: 1px solid var(--color-border);
 }
@@ -391,21 +453,19 @@ button {
 .footer {
   position: relative;
   border-top: 1px solid var(--color-border);
-  background: var(--color-surface);
 }
 .footer-inner {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  padding-block: clamp(2.75rem, 6vw, 5.25rem);
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  text-align: center;
+  padding-block: clamp(3.75rem, 7.5vw, 7rem);
 }
 .footer p {
-  margin-top: 0.7rem;
   color: var(--color-muted);
 }
 .footer-links {
+  justify-content: center;
   gap: 0.6rem;
 }
 
@@ -433,6 +493,21 @@ button {
   margin-block: 2rem;
   border-block: 1px solid var(--color-border);
 }
+.case-photo {
+  max-width: 48rem;
+  margin: 2rem 0;
+}
+.case-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.55rem;
+}
+.case-photo figcaption {
+  margin-top: 0.65rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
 .case-sections {
   display: grid;
   gap: 2rem;
@@ -446,17 +521,11 @@ button {
   max-width: 65ch;
 }
 
-@media (max-width: 54rem) {
-  .hero h1 {
-    font-size: clamp(4.65rem, 13.5vw, 7.5rem);
+@media (max-width: 40rem) {
+  :root {
+    --header-height: 4.4rem;
   }
-  .project-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 38rem) {
   .header-inner {
-    min-height: 4.25rem;
     padding-block: 0.35rem;
   }
   .site-nav {
@@ -469,10 +538,15 @@ button {
     mask-image: radial-gradient(ellipse at 52% 50%, transparent 42%, #0003 64%, #000c 92%);
   }
   .hero-inner {
-    min-height: clamp(31rem, 77svh, 43rem);
+    min-height: max(32rem, calc(100svh - var(--header-height) - 1px));
+  }
+  .hero h1 {
+    font-size: clamp(4.4rem, 12vw, 6rem);
+  }
+  .hero h1 > span {
+    display: block;
   }
   .project-list,
-  .feature-inner,
   .profile-inner,
   .case-facts {
     grid-template-columns: minmax(0, 1fr);

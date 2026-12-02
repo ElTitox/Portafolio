@@ -9,7 +9,7 @@ export default function Home() {
     <>
       <SiteHeader />
       <main id="main-content">
-        <section className="hero" aria-labelledby="hero-title">
+        <section className="hero" id="home" aria-labelledby="hero-title">
           <ParticleField />
           <div className="container hero-inner">
             <div className="hero-copy">
@@ -26,49 +26,40 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </section>
-
-        <ProjectIndex />
-
-        <section className="feature section" aria-labelledby="feature-title">
-          <div className="container feature-inner">
-            <div className="feature-copy">
-              <h2 id="feature-title">On the field with Team Panama</h2>
-              <p>I was the lead driver and mechanic at the 2025 FIRST Global Challenge.</p>
-              <Link className="text-link" href="/projects/first-global-2025">
-                Read the FIRST Global case study
-              </Link>
-            </div>
-            <dl className="results" aria-label="Team awards">
-              <div>
-                <dt>Gold</dt>
-                <dd>FIRST Global Winning Alliances</dd>
-              </div>
-              <div>
-                <dt>Bronze</dt>
-                <dd>Jackie Bezos Award for International Enthusiasm</dd>
-              </div>
-            </dl>
-          </div>
+          <a className="hero-scroll" href="#about" aria-label="Scroll to About me">
+            <span aria-hidden="true" />
+          </a>
         </section>
 
         <section className="profile section" id="about" aria-labelledby="about-title">
           <span className="legacy-anchor" id="perfil" aria-hidden="true" />
-          <div className="container profile-inner">
-            <div>
-              <h2 id="about-title">About me</h2>
-              <p>{profile.bio}</p>
+          <div className="container section-container">
+            <h2 className="section-title" id="about-title">About me</h2>
+            <div className="profile-inner">
+              <div className="profile-bio">
+                <p>{profile.bio}</p>
+                <p>
+                  I was the lead driver and mechanic for Team Panama at the 2025
+                  FIRST Global Challenge. Our alliance won gold, and Team Panama
+                  received bronze in the Jackie Bezos Award for International Enthusiasm.
+                </p>
+                <Link className="text-link" href="/projects/first-global-2025">
+                  Read the FIRST Global case study
+                </Link>
+              </div>
+              <dl className="skill-list">
+                {skills.map(({ name, tools }) => (
+                  <div key={name}>
+                    <dt>{name}</dt>
+                    <dd>{tools}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
-            <dl className="skill-list">
-              {skills.map(({ name, tools }) => (
-                <div key={name}>
-                  <dt>{name}</dt>
-                  <dd>{tools}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </section>
+
+        <ProjectIndex />
       </main>
     </>
   );

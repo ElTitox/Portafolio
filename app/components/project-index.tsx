@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { categories, projects, type Category } from "../../content/portfolio";
@@ -22,9 +23,9 @@ export function ProjectIndex() {
   return (
     <section className="section projects" id="projects" aria-labelledby="projects-title">
       <span className="legacy-anchor" id="proyectos" aria-hidden="true" />
-      <div className="container">
+      <div className="container section-container">
         <div className="projects-header">
-          <h2 id="projects-title">Projects</h2>
+          <h2 className="section-title" id="projects-title">Projects</h2>
           {ready && (
             <div className="filters" role="group" aria-label="Filter projects">
               {filters.map((filter) => (
@@ -47,12 +48,31 @@ export function ProjectIndex() {
           {visible.map((project) => (
             <li key={project.slug}>
               <Link className="project-card" href={`/projects/${project.slug}`}>
-                <p className="project-context">{project.context}</p>
-                <h3>{project.title}</h3>
-                <p className="project-description">{project.description}</p>
-                <ul className="project-tags" aria-label="Categories">
-                  {project.categories.map((tag) => <li key={tag}>{tag}</li>)}
-                </ul>
+                {project.cover.kind === "photo" ? (
+                  <div className="project-cover">
+                    <Image
+                      src={project.cover.src}
+                      alt={project.cover.alt}
+                      fill
+                      sizes="(max-width: 640px) 90vw, (max-width: 1080px) 45vw, 488px"
+                    />
+                  </div>
+                ) : (
+                  <div className={`project-cover cover-${project.cover.kind}`} aria-hidden="true">
+                    <div className="cover-type">
+                      <p>{project.cover.title}</p>
+                      <span>{project.cover.caption}</span>
+                    </div>
+                  </div>
+                )}
+                <div className="project-card-body">
+                  <p className="project-context">{project.context}</p>
+                  <h3>{project.title}</h3>
+                  <ul className="project-tags" aria-label="Categories">
+                    {project.categories.map((tag) => <li key={tag}>{tag}</li>)}
+                  </ul>
+                  <p className="project-description">{project.description}</p>
+                </div>
               </Link>
             </li>
           ))}

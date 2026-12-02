@@ -18,6 +18,9 @@ export const profile = {
 export const firstGlobalResults =
   "https://first.global/press-releases/a-beautiful-week-in-panama-the-2025-first-global-challenge-concludes-awards-announced/";
 
+export const wroVehiclePhoto =
+  "https://github.com/ElTitox/WRO---RoboRangers--2024/blob/HEAD/v-photos/Vista_del_lado_derecho_del_robot2.jpg";
+
 export const categories = ["Robotics", "Embedded systems", "Web"] as const;
 export type Category = (typeof categories)[number];
 
@@ -29,6 +32,9 @@ export type Project = {
   description: string;
   role: string;
   technologies: readonly string[];
+  cover:
+    | { kind: "photo"; src: string; alt: string; credit: string }
+    | { kind: "competition" | "app"; title: string; caption: string };
   sections: readonly { title: string; text: string }[];
 };
 
@@ -41,6 +47,7 @@ export const projects: readonly Project[] = [
     description: "Driving and mechanical work on Team Panama’s competition robot.",
     role: "Lead driver and mechanic",
     technologies: ["Robot mechanisms", "Competition operation"],
+    cover: { kind: "competition", title: "Team Panama", caption: "FIRST Global Challenge · 2025" },
     sections: [
       {
         title: "My contribution",
@@ -64,6 +71,12 @@ export const projects: readonly Project[] = [
     description: "A competition vehicle with servo steering and ultrasonic navigation.",
     role: "Programmer and mechanic, RoboRangers",
     technologies: ["Arduino UNO", "C/C++", "L298N", "Ultrasonic sensors"],
+    cover: {
+      kind: "photo",
+      src: "/images/roborangers-wro-2024.webp",
+      alt: "Side view of the RoboRangers robot with its ultrasonic sensors and wiring",
+      credit: wroVehiclePhoto,
+    },
     sections: [
       {
         title: "Vehicle control",
@@ -87,6 +100,7 @@ export const projects: readonly Project[] = [
     description: "A sign-up and sign-in flow built with Next.js.",
     role: "Web development",
     technologies: ["Next.js", "React", "Tailwind CSS", "Supabase", "PostgreSQL"],
+    cover: { kind: "app", title: "Sign in", caption: "Create an account" },
     sections: [
       {
         title: "Authentication flow",
