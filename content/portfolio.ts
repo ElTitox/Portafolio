@@ -1,5 +1,16 @@
+const givenName = "José";
+const familyName = "Gutiérrez";
+
 export const profile = {
-  name: "José Gutiérrez",
+  name: `${givenName} ${familyName}`,
+  givenName,
+  familyName,
+  initials: "JG",
+  location: "Panama",
+  specialty: "Software Engineering & Robotics",
+  introduction:
+    "I study Software Engineering at the Technological University of Panama and build robots, embedded systems, and web applications.",
+  bio: "I’ve studied Software Engineering at the Technological University of Panama (UTP) since 2026. I also volunteered with FUNDESTEAM as a LEGO Mindstorms programming tutor.",
   github: "https://github.com/ElTitox",
   linkedin: "https://www.linkedin.com/in/eltitox/",
 };
@@ -7,7 +18,7 @@ export const profile = {
 export const firstGlobalResults =
   "https://first.global/press-releases/a-beautiful-week-in-panama-the-2025-first-global-challenge-concludes-awards-announced/";
 
-export const categories = ["Robótica", "Sistemas embebidos", "Web"] as const;
+export const categories = ["Robotics", "Embedded systems", "Web"] as const;
 export type Category = (typeof categories)[number];
 
 export type Project = {
@@ -25,82 +36,76 @@ export const projects: readonly Project[] = [
   {
     slug: "first-global-2025",
     title: "FIRST Global Challenge",
-    context: "Team Panamá, 2025",
-    categories: ["Robótica"],
-    description: "Conducción y mecánica del robot de Team Panamá.",
-    role: "Piloto principal y mecánico",
-    technologies: ["Mecánica de robots", "Operación en competencia"],
+    context: "Team Panama, 2025",
+    categories: ["Robotics"],
+    description: "Driving and mechanical work on Team Panama’s competition robot.",
+    role: "Lead driver and mechanic",
+    technologies: ["Robot mechanisms", "Competition operation"],
     sections: [
       {
-        title: "Mi aporte",
-        text: "Fui el piloto principal y trabajé en la mecánica del robot. El equipo preparó una garra accionada por dos motores y un mecanismo de trepado con engranajes y cuerda.",
+        title: "My contribution",
+        text: "I was the lead driver and worked on the robot’s mechanical systems. Our team built a claw driven by two motors and a climbing mechanism with gears and rope.",
       },
       {
-        title: "Ajuste en pista",
-        text: "Cuando el trepado se desalineaba, ajustamos la estrategia de competencia para operar el robot con esa limitación.",
+        title: "Adapting on the field",
+        text: "When the climbing mechanism went out of alignment, we adjusted our match strategy to work around it.",
       },
       {
-        title: "Resultado del equipo",
-        text: "Panamá ganó el oro en las finales junto a Venezuela, México y Camerún. Team Panamá también recibió el bronce del Jackie Bezos Award for International Enthusiasm.",
+        title: "Team results",
+        text: "Panama won gold in the finals alongside Venezuela, Mexico, and Cameroon. Team Panama also received bronze in the Jackie Bezos Award for International Enthusiasm.",
       },
     ],
   },
   {
-    slug: "vehiculo-autonomo",
-    title: "Vehículo autónomo",
+    slug: "autonomous-vehicle",
+    title: "Autonomous Vehicle",
     context: "WRO Future Engineers, 2024",
-    categories: ["Robótica", "Sistemas embebidos"],
-    description: "Dirección por servo y navegación con sensores ultrasónicos.",
-    role: "Programador y mecánico, RoboRangers",
-    technologies: ["Arduino UNO", "C/C++", "L298N", "Ultrasonido"],
+    categories: ["Robotics", "Embedded systems"],
+    description: "A competition vehicle with servo steering and ultrasonic navigation.",
+    role: "Programmer and mechanic, RoboRangers",
+    technologies: ["Arduino UNO", "C/C++", "L298N", "Ultrasonic sensors"],
     sections: [
       {
-        title: "Control del vehículo",
-        text: "El Arduino UNO lee tres sensores ultrasónicos, uno frontal y dos laterales. Un servomotor controla la dirección y un L298N maneja el motor de tracción.",
+        title: "Vehicle control",
+        text: "The Arduino UNO reads three ultrasonic sensors, one in front and two on the sides. A servo controls the steering, and an L298N drives the traction motor.",
       },
       {
-        title: "Pruebas de visión",
-        text: "Exploré módulos de cámara como ESP32-CAM y Nicla Vision para detectar colores. También probé segmentación HSV con OpenCV y comunicación serie con Arduino.",
+        title: "Computer vision experiments",
+        text: "I explored ESP32-CAM and Nicla Vision camera modules for color detection. I also tested HSV color segmentation with OpenCV and serial communication with Arduino.",
       },
       {
-        title: "Competencia",
-        text: "Competí en Future Engineers con RoboRangers y llegamos a la final nacional de la World Robot Olympiad de Panamá.",
+        title: "Competition",
+        text: "I competed in Future Engineers with RoboRangers, and we reached the World Robot Olympiad national final in Panama.",
       },
     ],
   },
   {
     slug: "gamevault",
     title: "GameVault",
-    context: "Proyecto personal",
+    context: "Personal project",
     categories: ["Web"],
-    description: "Registro e inicio de sesión con Next.js.",
-    role: "Desarrollo web",
-    technologies: [
-      "Next.js",
-      "React",
-      "Tailwind CSS",
-      "Supabase",
-      "PostgreSQL",
-    ],
+    description: "A sign-up and sign-in flow built with Next.js.",
+    role: "Web development",
+    technologies: ["Next.js", "React", "Tailwind CSS", "Supabase", "PostgreSQL"],
     sections: [
       {
-        title: "El flujo de acceso",
-        text: "Trabajé en las pantallas de inicio de sesión y registro con Next.js, React y Tailwind CSS. El proyecto me permitió practicar el flujo de acceso de una aplicación web.",
+        title: "Authentication flow",
+        text: "I worked on the sign-in and registration screens with Next.js, React, and Tailwind CSS to practice building an authentication flow for a web app.",
       },
       {
-        title: "Datos",
-        text: "Utilicé Supabase y PostgreSQL como parte del proyecto.",
+        title: "Data",
+        text: "I used Supabase and PostgreSQL as part of the project.",
       },
     ],
   },
 ];
 
 export const skills = [
-  { name: "Programación", tools: "Python, C/C++ y JavaScript" },
-  { name: "Hardware", tools: "Arduino, ESP32 y sensores ultrasónicos" },
+  { name: "Programming", tools: "Python, C/C++, JavaScript" },
+  { name: "Hardware", tools: "Arduino, ESP32, ultrasonic sensors" },
   {
-    name: "Web y datos",
-    tools: "React, Next.js, Tailwind CSS, SQL, PostgreSQL y Supabase",
+    name: "Web and data",
+    tools: "React, Next.js, Tailwind CSS, SQL, PostgreSQL, Supabase",
   },
-  { name: "Control de versiones", tools: "Git y GitHub" },
+  { name: "Version control", tools: "Git, GitHub" },
 ];

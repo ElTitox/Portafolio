@@ -30,21 +30,21 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <>
       <SiteHeader />
-      <main className="container case-study" id="contenido">
-        <Link href="/#proyectos">Volver a proyectos</Link>
+      <main className="container case-study" id="main-content">
+        <Link href="/#projects">Back to projects</Link>
         <h1>{project.title}</h1>
         <p className="case-lead">{project.description}</p>
         <dl className="case-facts">
           <div>
-            <dt>Contexto</dt>
+            <dt>Context</dt>
             <dd>{project.context}</dd>
           </div>
           <div>
-            <dt>Mi rol</dt>
+            <dt>My role</dt>
             <dd>{project.role}</dd>
           </div>
           <div>
-            <dt>Áreas y herramientas</dt>
+            <dt>Tools and disciplines</dt>
             <dd>{project.technologies.join(", ")}</dd>
           </div>
         </dl>
@@ -57,7 +57,7 @@ export default async function ProjectPage({ params }: Props) {
           ))}
         </div>
         {isFirstGlobal && (
-          <a href={firstGlobalResults}>Consultar los resultados oficiales</a>
+          <a href={firstGlobalResults}>See the official results</a>
         )}
       </main>
     </>

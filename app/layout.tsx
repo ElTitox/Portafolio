@@ -5,19 +5,19 @@ import { profile } from "../content/portfolio";
 import "./globals.css";
 
 const description =
-  "Portafolio de José Gutiérrez, estudiante de Ingeniería de Software en la UTP. Robótica, Arduino, ESP32 y desarrollo web.";
+  "José Gutiérrez’s portfolio of robotics, embedded systems, and web development projects.";
 
 export const metadata: Metadata = {
   title: {
-    default: "José Gutiérrez | Portafolio",
+    default: "José Gutiérrez | Portfolio",
     template: "%s | José Gutiérrez",
   },
   description,
   openGraph: {
-    title: "José Gutiérrez | Portafolio",
+    title: "José Gutiérrez | Portfolio",
     description,
     type: "website",
-    locale: "es_PA",
+    locale: "en_US",
   },
 };
 
@@ -25,21 +25,20 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-PA">
+    <html lang="en">
       <body>
-        <a className="skip-link" href="#contenido">
-          Ir al contenido
-        </a>
+        <a className="skip-link" href="#main-content">Skip to content</a>
         {children}
-        <footer className="footer" id="contacto">
+        <footer className="footer" id="contact">
+          <span className="legacy-anchor" id="contacto" aria-hidden="true" />
           <div className="container footer-inner">
             <div>
-              <h2>Contacto</h2>
-              <p>{profile.name} / Panamá</p>
+              <h2>Contact</h2>
+              <p>{profile.name} · {profile.location}</p>
             </div>
-            <nav className="footer-links" aria-label="Perfiles profesionales">
-              <a href={profile.linkedin}>LinkedIn</a>
-              <a href={profile.github}>GitHub</a>
+            <nav className="footer-links" aria-label="Professional profiles">
+              <a className="button button-secondary" href={profile.linkedin}>LinkedIn</a>
+              <a className="button button-secondary" href={profile.github}>GitHub</a>
             </nav>
           </div>
         </footer>
