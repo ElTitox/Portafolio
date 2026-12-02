@@ -11,6 +11,7 @@
   --color-network-line: #4a1725;
   --font-display: "Big Shoulders Variable", Impact, sans-serif;
   --font-body: "Golos Text Variable", system-ui, sans-serif;
+  --header-height: 4.75rem;
   --container: 78rem;
   --gutter: clamp(1.25rem, 5.25vw, 4.5rem);
   --gap-columns: clamp(1.65rem, 5vw, 5rem);

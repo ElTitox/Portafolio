@@ -32,10 +32,8 @@ export default function RootLayout({
         <footer className="footer" id="contact">
           <span className="legacy-anchor" id="contacto" aria-hidden="true" />
           <div className="container footer-inner">
-            <div>
-              <h2>Contact</h2>
-              <p>{profile.name} · {profile.location}</p>
-            </div>
+            <h2 className="section-title">Contact</h2>
+            <p>{profile.name} · {profile.location}</p>
             <nav className="footer-links" aria-label="Professional profiles">
               <a className="button button-secondary" href={profile.linkedin}>LinkedIn</a>
               <a className="button button-secondary" href={profile.github}>GitHub</a>

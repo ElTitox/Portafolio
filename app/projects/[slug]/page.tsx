@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { firstGlobalResults, projects } from "../../../content/portfolio";
@@ -48,6 +49,18 @@ export default async function ProjectPage({ params }: Props) {
             <dd>{project.technologies.join(", ")}</dd>
           </div>
         </dl>
+        {project.cover.kind === "photo" && (
+          <figure className="case-photo">
+            <Image
+              src={project.cover.src}
+              alt={project.cover.alt}
+              width={1200}
+              height={675}
+              sizes="(max-width: 800px) 90vw, 768px"
+            />
+            <figcaption><a href={project.cover.credit}>Photo from the RoboRangers project archive</a></figcaption>
+          </figure>
+        )}
         <div className="case-sections">
           {project.sections.map(({ title, text }) => (
             <section key={title}>
