@@ -1,17 +1,18 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
 import { profile } from "../../content/portfolio";
 
 const sections = [
-  { id: "home", label: "Home" },
+  { id: "projects", label: "Work" },
+  { id: "capabilities", label: "Capabilities" },
   { id: "about", label: "About" },
-  { id: "projects", label: "Projects" },
   { id: "contact", label: "Contact" },
 ] as const;
 
-const sectionsFromBottom = ["contact", "projects", "about"] as const;
+const sectionsFromBottom = ["contact", "about", "capabilities", "projects"] as const;
 
 function subscribeToNavigation(onChange: () => void) {
   window.addEventListener("scroll", onChange, { passive: true });
@@ -65,11 +66,11 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="container header-inner">
         <a className="wordmark" href={isHome ? "#home" : "/"} aria-label={profile.name + " home"}>
-          {profile.initials}.
+          {profile.initials}
         </a>
         <nav className="site-nav" aria-label="Main navigation">
           {sections.map(({ id, label }) => {
-            const href = isHome || id === "contact" ? `#${id}` : id === "home" ? "/" : `/#${id}`;
+            const href = isHome || id === "contact" ? `#${id}` : `/#${id}`;
 
             return (
               <a key={id} href={href} aria-current={active === id ? "location" : undefined}>
@@ -78,6 +79,7 @@ export function SiteHeader() {
             );
           })}
         </nav>
+        <a className="button header-cta" href="#contact">Let’s talk <ArrowUpRight size={15} aria-hidden="true" /></a>
       </div>
     </header>
   );

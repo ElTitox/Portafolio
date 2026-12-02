@@ -1,0 +1,42 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+
+Los visitantes principales son posibles clientes y personas de empresas que buscan contratar talento en ingeniería de software. Llegan para conocer la trayectoria inicial de José Gutiérrez, entender qué ha desarrollado y valorar su potencial para proyectos futuros.
+
+## Product Purpose
+
+El portafolio presenta a José Gutiérrez, estudiante de Ingeniería de Software en la UTP. Debe ayudar a los visitantes a evaluar su trabajo y facilitar que lo contacten por una oportunidad laboral o un proyecto. GitHub y LinkedIn son los perfiles públicos de contacto.
+
+## Positioning
+
+José está al inicio de su carrera y quiere mostrar que aprende rápido y se adapta a herramientas y problemas nuevos. Su experiencia abarca robótica, sistemas embebidos y desarrollo web. El portafolio debe hacer visible esa evolución mediante aportes concretos y explicar qué nivel de experiencia tenía en cada proyecto.
+
+## Capabilities and Constraints
+
+- La primera versión pública del sitio va en inglés. Las traducciones quedan para una etapa posterior.
+- El repositorio usa Next.js, React y TypeScript. El contenido de perfil y proyectos se mantiene en `content/portfolio.ts`.
+- Las tecnologías que se destaquen deben partir del perfil y del trabajo que José pueda explicar. El perfil actual incluye Python, C/C++, JavaScript, Arduino, ESP32, React, Next.js, Tailwind CSS, SQL, PostgreSQL y Supabase. La prioridad entre ellas queda abierta.
+- Reservar el espacio central de la galería para un proyecto pendiente de publicación. Mantener ese espacio en blanco hasta que José pueda compartir el proyecto.
+
+## Brand Commitments
+
+La voz del sitio en inglés debe ser cercana y curiosa. Usar un lenguaje directo para explicar qué construyó José, qué aprendió y cómo se adaptó. Su presentación debe reflejar que sigue aprendiendo y que está abierto a oportunidades.
+
+## Evidence on Hand
+
+- **Destacado provisional — RoboRangers, WRO Future Engineers 2024.** El vehículo autónomo muestra una experiencia temprana de programación básica con Arduino. José también participó en la mecánica. El equipo llegó a la final nacional de la World Robot Olympiad de Panamá. [Repositorio de RoboRangers](https://github.com/ElTitox/WRO---RoboRangers--2024)
+- **Otros proyectos ya documentados.** FIRST Global Challenge 2025 y GameVault figuran en `content/portfolio.ts`.
+- **Posibles incorporaciones.** Proyectos de IoT por concretar y el fork del bot de finanzas. La selección y los aportes de José que se mostrarán quedan por confirmar. [Fork del bot](https://github.com/ElTitox/smart-wallet-discord)
+
+## Product Principles
+
+- Mostrar el aporte personal, las herramientas utilizadas y el aprendizaje de cada proyecto.
+- Atribuir al equipo los resultados colectivos y describir los forks como tales.
+- Dar a clientes y empresas una forma directa de contactar a José.

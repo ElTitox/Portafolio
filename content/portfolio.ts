@@ -33,7 +33,7 @@ export type Project = {
   role: string;
   technologies: readonly string[];
   cover:
-    | { kind: "photo"; src: string; alt: string; credit: string }
+    | { kind: "photo"; src: string; alt: string; credit?: string }
     | { kind: "competition" | "app"; title: string; caption: string };
   sections: readonly { title: string; text: string }[];
 };
@@ -47,7 +47,7 @@ export const projects: readonly Project[] = [
     description: "Driving and mechanical work on Team Panama’s competition robot.",
     role: "Lead driver and mechanic",
     technologies: ["Robot mechanisms", "Competition operation"],
-    cover: { kind: "competition", title: "Team Panama", caption: "FIRST Global Challenge · 2025" },
+    cover: { kind: "photo", src: "/images/first-global-2025.webp", alt: "Robots competing on the FIRST Global Challenge field" },
     sections: [
       {
         title: "My contribution",
