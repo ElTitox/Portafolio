@@ -5,9 +5,9 @@ export default function NotFound() {
   return (
     <>
       <SiteHeader />
-      <main className="container case-study" id="contenido">
-        <h1>Página no encontrada</h1>
-        <Link href="/#proyectos">Volver a proyectos</Link>
+      <main className="container case-study" id="main-content">
+        <h1>Page not found</h1>
+        <Link href="/#projects">Back to projects</Link>
       </main>
     </>
   );

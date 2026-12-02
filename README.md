@@ -1,6 +1,6 @@
 # Portafolio de José Gutiérrez
 
-Portafolio en español de un estudiante de Ingeniería de Software en la UTP. Presenta proyectos de robótica, sistemas embebidos y desarrollo web con Next.js, React y TypeScript.
+Portafolio en inglés de un estudiante de Ingeniería de Software en la UTP. Presenta proyectos de robótica, sistemas embebidos y desarrollo web con Next.js, React y TypeScript.
 
 | Sección                | Contenido                                                                           |
 | ---------------------- | ----------------------------------------------------------------------------------- |
@@ -10,7 +10,7 @@ Portafolio en español de un estudiante de Ingeniería de Software en la UTP. Pr
 | Perfil técnico         | Formación en la UTP, voluntariado y herramientas por área.                          |
 | Contacto               | Enlaces profesionales a LinkedIn y GitHub.                                          |
 
-Los filtros funcionan en el navegador. El índice completo está disponible cuando JavaScript está desactivado. Las fichas tienen URL propia y se generan desde los datos del repositorio al compilar.
+Los filtros funcionan en el navegador. El índice completo está disponible cuando JavaScript está desactivado. Las fichas tienen una URL propia bajo `/projects/` y se generan desde los datos del repositorio al compilar.
 
 ## Desarrollo local
 
