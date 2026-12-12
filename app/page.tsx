@@ -2,17 +2,17 @@ import Image from "next/image";
 import {
   ArrowDown, ArrowUpRight, Blocks, BookOpen, CircuitBoard, Code2,
   Compass, GitBranch, GraduationCap, PanelsTopLeft, PencilRuler, Radio,
-  Rocket, Search, Target, Trophy, Users, Wrench,
+  Rocket, Search, Target, Wrench,
 } from "lucide-react";
 import { profile, projects } from "../content/portfolio";
 import { ProjectIndex } from "./components/project-index";
 import { SiteHeader } from "./components/site-header";
 
-const metrics = [
+const profileHighlights = [
   { icon: Blocks, value: projects.length, label: "Documented projects" },
-  { icon: Target, value: 2, label: "Robotics competitions" },
-  { icon: Trophy, value: 2, label: "FIRST Global team awards" },
-  { icon: Users, value: 1, label: "Volunteer tutoring role" },
+  { icon: GraduationCap, value: "UTP", label: "Software engineering student" },
+  { icon: PanelsTopLeft, value: "Platform lead", label: "AthlonX" },
+  { icon: CircuitBoard, value: "Web & hardware", label: "Areas of work" },
 ];
 
 const capabilities = [
@@ -60,8 +60,8 @@ export default function Home() {
           </a>
         </section>
 
-        <ul className="metrics panel" aria-label="Experience in numbers">
-          {metrics.map(({ icon: Icon, value, label }) => (
+        <ul className="profile-highlights panel" aria-label="Profile highlights">
+          {profileHighlights.map(({ icon: Icon, value, label }) => (
             <li key={label}><Icon size={22} strokeWidth={1.5} aria-hidden="true" /><strong>{value}</strong><span className="micro">{label}</span></li>
           ))}
         </ul>

@@ -23,7 +23,7 @@ José está al inicio de su carrera y quiere mostrar que aprende rápido y se ad
 - La primera versión pública del sitio va en inglés. Las traducciones quedan para una etapa posterior.
 - El repositorio usa Next.js, React y TypeScript. El contenido de perfil y proyectos se mantiene en `content/portfolio.ts`.
 - Las tecnologías que se destaquen deben partir del perfil y del trabajo que José pueda explicar. El perfil actual incluye Python, C/C++, JavaScript, Arduino, ESP32, React, Next.js, Tailwind CSS, SQL, PostgreSQL y Supabase. La prioridad entre ellas queda abierta.
-- Reservar el espacio central de la galería para un proyecto pendiente de publicación. Mantener ese espacio en blanco hasta que José pueda compartir el proyecto.
+- Mostrar tres proyectos públicos destacados. Los proyectos pendientes de publicación quedan fuera de la galería hasta que José pueda compartirlos.
 
 ## Brand Commitments
 
@@ -31,8 +31,9 @@ La voz del sitio en inglés debe ser cercana y curiosa. Usar un lenguaje directo
 
 ## Evidence on Hand
 
-- **Destacado provisional — RoboRangers, WRO Future Engineers 2024.** El vehículo autónomo muestra una experiencia temprana de programación básica con Arduino. José también participó en la mecánica. El equipo llegó a la final nacional de la World Robot Olympiad de Panamá. [Repositorio de RoboRangers](https://github.com/ElTitox/WRO---RoboRangers--2024)
-- **Otros proyectos documentados.** FIRST Global Challenge 2025, GameVault, Canon T7i Shutter Wi-Fi, Smart Wallet for Discord, FaceRecognition y AthlonX figuran en `content/portfolio.ts`.
+- **Proyectos destacados.** AthlonX por el liderazgo de plataforma, FIRST Global Challenge 2025 por el trabajo en competencia y Canon T7i Shutter Wi-Fi por el desarrollo de una herramienta técnica propia.
+- **RoboRangers, WRO Future Engineers 2024.** El vehículo autónomo muestra una experiencia temprana de programación con Arduino. José también participó en la mecánica. El equipo llegó a la final nacional de la World Robot Olympiad de Panamá. [Repositorio de RoboRangers](https://github.com/ElTitox/WRO---RoboRangers--2024)
+- **Otros proyectos documentados.** GameVault, Smart Wallet for Discord y FaceRecognition figuran en `content/portfolio.ts`.
 - **AthlonX.** José es programador del equipo y responsable de la plataforma. [Repositorio público](https://github.com/AthlonX-Team/AthlonX)
 - **Posibles incorporaciones.** Proyectos de IoT por concretar.
 

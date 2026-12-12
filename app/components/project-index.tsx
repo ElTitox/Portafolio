@@ -2,16 +2,16 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Camera, X } from "lucide-react";
 import { flushSync } from "react-dom";
 import { useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { categories, projects, type Category, type Project } from "../../content/portfolio";
 
 const featured = [
-  projects.find(({ slug }) => slug === "autonomous-vehicle"),
-  null,
-  projects.find(({ slug }) => slug === "first-global-2025"),
-];
+  { slug: "athlonx", caption: "Platform lead · Sports management", artwork: "brand" },
+  { slug: "first-global-2025", caption: "Lead driver & mechanic · Team Panama", artwork: "photo" },
+  { slug: "canon-t7i-shutter-wifi", caption: "Node.js · PTP/IP", artwork: "camera" },
+] as const;
 const subscribe = () => () => {};
 
 export function ProjectIndex() {
@@ -39,17 +39,34 @@ export function ProjectIndex() {
         </a>
       </div>
       <ul className="project-list">
-        {featured.map((project) => project ? (
-          <li key={project.slug}>
-            <Link className="project-card" href={`/projects/${project.slug}`} onClick={(event) => preview(event, project)}>
-              {project.cover?.kind === "photo" && <Image src={project.cover.src} alt="" fill sizes="(max-width: 710px) 92vw, 32vw" />}
-              <div className="project-card-body">
-                <div><h3>{project.slug === "autonomous-vehicle" ? "RoboRangers" : project.title}</h3><p>{project.slug === "autonomous-vehicle" ? "Autonomous vehicle · Arduino" : "Team Panama · Robotics"}</p></div>
-                <span className="project-arrow"><ArrowUpRight size={21} aria-hidden="true" /></span>
-              </div>
-            </Link>
-          </li>
-        ) : <li key="reserved" className="project-reserved" aria-hidden="true" />)}
+        {featured.map(({ slug, caption, artwork }) => {
+          const project = projects.find((entry) => entry.slug === slug);
+          if (!project) return null;
+
+          return (
+            <li key={slug}>
+              <Link className="project-card" href={`/projects/${slug}`} onClick={(event) => preview(event, project)}>
+                {artwork === "photo" && project.cover?.kind === "photo" && (
+                  <Image className="project-photo" src={project.cover.src} alt="" fill sizes="(max-width: 720px) 92vw, 32vw" />
+                )}
+                {artwork === "brand" && (
+                  <div className="project-art project-art-brand" aria-hidden="true">
+                    <Image src="/images/athlonx-mark.png" alt="" width={594} height={337} />
+                  </div>
+                )}
+                {artwork === "camera" && (
+                  <div className="project-art project-art-camera" aria-hidden="true">
+                    <Camera size={80} strokeWidth={1.05} />
+                  </div>
+                )}
+                <div className="project-card-body">
+                  <div><h3>{project.title}</h3><p>{caption}</p></div>
+                  <span className="project-arrow"><ArrowUpRight size={21} aria-hidden="true" /></span>
+                </div>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
       <details ref={catalog} className="catalog" id="all-projects">
         <summary>All projects</summary>
