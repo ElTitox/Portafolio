@@ -21,7 +21,7 @@ export const firstGlobalResults =
 export const wroVehiclePhoto =
   "https://github.com/ElTitox/WRO---RoboRangers--2024/blob/HEAD/v-photos/Vista_del_lado_derecho_del_robot2.jpg";
 
-export const categories = ["Robotics", "Embedded systems", "Web"] as const;
+export const categories = ["Robotics", "Embedded systems", "Web", "Tools & automation"] as const;
 export type Category = (typeof categories)[number];
 
 export type Project = {
@@ -32,7 +32,8 @@ export type Project = {
   description: string;
   role: string;
   technologies: readonly string[];
-  cover:
+  repository?: string;
+  cover?:
     | { kind: "photo"; src: string; alt: string; credit?: string }
     | { kind: "competition" | "app"; title: string; caption: string };
   sections: readonly { title: string; text: string }[];
@@ -71,6 +72,7 @@ export const projects: readonly Project[] = [
     description: "A competition vehicle with servo steering and ultrasonic navigation.",
     role: "Programmer and mechanic, RoboRangers",
     technologies: ["Arduino UNO", "C/C++", "L298N", "Ultrasonic sensors"],
+    repository: "https://github.com/ElTitox/WRO---RoboRangers--2024",
     cover: {
       kind: "photo",
       src: "/images/roborangers-wro-2024.webp",
@@ -109,6 +111,78 @@ export const projects: readonly Project[] = [
       {
         title: "Data",
         text: "I used Supabase and PostgreSQL as part of the project.",
+      },
+    ],
+  },
+  {
+    slug: "canon-t7i-shutter-wifi",
+    title: "Canon T7i Shutter Wi-Fi",
+    context: "Camera utility",
+    categories: ["Tools & automation"],
+    description: "A command-line tool that reads the shutter count and camera details of a Canon EOS Rebel T7i over Wi-Fi.",
+    role: "Developer",
+    technologies: ["JavaScript", "Node.js", "PTP/IP"],
+    repository: "https://github.com/ElTitox/canon-t7i-shutter-wifi",
+    sections: [
+      {
+        title: "Reading camera data over Wi-Fi",
+        text: "I built a Node.js reader that pairs with the camera over PTP/IP and reports the shutter count alongside details such as firmware, battery level, and storage. The tool uses Node.js built-ins and runs from the terminal.",
+      },
+      {
+        title: "Compatibility",
+        text: "The repository documents a Wi-Fi test on Windows with an EOS Rebel T7i running firmware 1.1.0. The reader recognizes the same camera family under its EOS 800D and EOS Kiss X9i regional names.",
+      },
+    ],
+  },
+  {
+    slug: "smart-wallet-discord",
+    title: "Smart Wallet for Discord",
+    context: "Open-source fork",
+    categories: ["Tools & automation"],
+    description: "A Discord adaptation of Smart Wallet for logging income and expenses and running simple financial calculations.",
+    role: "Developer of the Discord adaptation",
+    technologies: ["Python", "Discord.py", "Gemini API", "SQLite", "yfinance"],
+    repository: "https://github.com/ElTitox/smart-wallet-discord",
+    sections: [
+      {
+        title: "Adapting an existing project",
+        text: "I adapted Isaías Reyes’s Smart Wallet bot from Telegram to Discord after his CONTECS 2026 workshop on tool calling. The fork credits his original project and uses its financial assistant as a starting point.",
+      },
+      {
+        title: "How the bot works",
+        text: "The bot uses Gemini tool calls to turn messages into operations such as recording expenses in SQLite or looking up market quotes with yfinance. The repository also includes a version with fallback Gemini models for unavailable endpoints and rate limits.",
+      },
+    ],
+  },
+  {
+    slug: "face-recognition",
+    title: "FaceRecognition",
+    context: "Computer vision adaptation",
+    categories: ["Embedded systems", "Tools & automation"],
+    description: "An adaptation of an existing Python facial-expression project for a prototype involving Arduino.",
+    role: "Developer of the Arduino adaptation",
+    technologies: ["Python", "OpenCV", "MediaPipe", "Arduino"],
+    repository: "https://github.com/ElTitox/FaceRecognition",
+    sections: [
+      {
+        title: "My contribution",
+        text: "I worked from an existing computer vision project and adapted it for an Arduino circuit. My changes focused on I²C communication and gave me a way to explore how a vision system could interact with hardware.",
+      },
+    ],
+  },
+  {
+    slug: "athlonx",
+    title: "AthlonX",
+    context: "Team project",
+    categories: ["Web"],
+    description: "A sports team platform for organizing training, tracking attendance, and reviewing player performance.",
+    role: "Team programmer and platform lead",
+    technologies: ["Next.js", "React", "TypeScript", "Supabase"],
+    repository: "https://github.com/AthlonX-Team/AthlonX",
+    sections: [
+      {
+        title: "What the team is building",
+        text: "AthlonX brings together training schedules, attendance, performance statistics, and team communication. Players, coaches, and managers have views suited to their roles.",
       },
     ],
   },

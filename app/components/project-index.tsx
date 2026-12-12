@@ -42,7 +42,7 @@ export function ProjectIndex() {
         {featured.map((project) => project ? (
           <li key={project.slug}>
             <Link className="project-card" href={`/projects/${project.slug}`} onClick={(event) => preview(event, project)}>
-              {project.cover.kind === "photo" && <Image src={project.cover.src} alt="" fill sizes="(max-width: 710px) 92vw, 32vw" />}
+              {project.cover?.kind === "photo" && <Image src={project.cover.src} alt="" fill sizes="(max-width: 710px) 92vw, 32vw" />}
               <div className="project-card-body">
                 <div><h3>{project.slug === "autonomous-vehicle" ? "RoboRangers" : project.title}</h3><p>{project.slug === "autonomous-vehicle" ? "Autonomous vehicle · Arduino" : "Team Panama · Robotics"}</p></div>
                 <span className="project-arrow"><ArrowUpRight size={21} aria-hidden="true" /></span>
@@ -71,12 +71,17 @@ export function ProjectIndex() {
         onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
         {selected && <div className="dialog-content">
           <form method="dialog"><button className="project-arrow" aria-label="Close preview"><X size={20} aria-hidden="true" /></button></form>
-          {selected.cover.kind === "photo" && <div className="dialog-image"><Image src={selected.cover.src} alt={selected.cover.alt} fill sizes="(max-width: 640px) 90vw, 540px" /></div>}
+          {selected.cover?.kind === "photo" && <div className="dialog-image"><Image src={selected.cover.src} alt={selected.cover.alt} fill sizes="(max-width: 640px) 90vw, 540px" /></div>}
           <p className="micro">{selected.context}</p>
           <h2 id="preview-title">{selected.title}</h2>
           <p>{selected.description}</p><p>{selected.role}</p>
           <p className="dialog-tools">{selected.technologies.join(" · ")}</p>
-          <Link className="button" href={`/projects/${selected.slug}`}>Read case study <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          <div className="project-actions">
+            <Link className="button" href={`/projects/${selected.slug}`}>Read case study <ArrowUpRight size={16} aria-hidden="true" /></Link>
+            {selected.repository && (
+              <a className="quiet-link" href={selected.repository}>View on GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
+            )}
+          </div>
         </div>}
       </dialog>
     </section>

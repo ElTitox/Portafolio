@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -49,7 +50,7 @@ export default async function ProjectPage({ params }: Props) {
             <dd>{project.technologies.join(", ")}</dd>
           </div>
         </dl>
-        {project.cover.kind === "photo" && (
+        {project.cover?.kind === "photo" && (
           <figure className="case-photo">
             <Image
               src={project.cover.src}
@@ -69,8 +70,13 @@ export default async function ProjectPage({ params }: Props) {
             </section>
           ))}
         </div>
-        {isFirstGlobal && (
-          <a href={firstGlobalResults}>See the official results</a>
+        {(project.repository || isFirstGlobal) && (
+          <div className="project-actions">
+            {project.repository && (
+              <a className="button" href={project.repository}>View on GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
+            )}
+            {isFirstGlobal && <a href={firstGlobalResults}>See the official results</a>}
+          </div>
         )}
       </main>
     </>

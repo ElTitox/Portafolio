@@ -32,8 +32,9 @@ La voz del sitio en inglés debe ser cercana y curiosa. Usar un lenguaje directo
 ## Evidence on Hand
 
 - **Destacado provisional — RoboRangers, WRO Future Engineers 2024.** El vehículo autónomo muestra una experiencia temprana de programación básica con Arduino. José también participó en la mecánica. El equipo llegó a la final nacional de la World Robot Olympiad de Panamá. [Repositorio de RoboRangers](https://github.com/ElTitox/WRO---RoboRangers--2024)
-- **Otros proyectos ya documentados.** FIRST Global Challenge 2025 y GameVault figuran en `content/portfolio.ts`.
-- **Posibles incorporaciones.** Proyectos de IoT por concretar y el fork del bot de finanzas. La selección y los aportes de José que se mostrarán quedan por confirmar. [Fork del bot](https://github.com/ElTitox/smart-wallet-discord)
+- **Otros proyectos documentados.** FIRST Global Challenge 2025, GameVault, Canon T7i Shutter Wi-Fi, Smart Wallet for Discord, FaceRecognition y AthlonX figuran en `content/portfolio.ts`.
+- **AthlonX.** José es programador del equipo y responsable de la plataforma. [Repositorio público](https://github.com/AthlonX-Team/AthlonX)
+- **Posibles incorporaciones.** Proyectos de IoT por concretar.
 
 ## Product Principles
 
