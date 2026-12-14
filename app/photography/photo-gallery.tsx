@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import { flushSync } from "react-dom";
 import { useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { photoCategories, photography, type PhotoCategory } from "../../content/photography";
@@ -31,36 +31,36 @@ export function PhotoGallery() {
 
   return (
     <section className="container photo-gallery" id="gallery" aria-labelledby="photo-gallery-title">
-      <div className="photo-gallery-heading">
-        <h2 id="photo-gallery-title">Selected frames</h2>
-        {photos.some((photo) => photo.sample) && (
-          <p>The gallery is taking shape. For now, these AI-generated samples show what it will look like.</p>
+      <div className="photo-gallery-header">
+        <div className="photo-gallery-heading">
+          <h2 id="photo-gallery-title">Selected frames</h2>
+          {photos.some((photo) => photo.sample) && <p>AI-generated samples while I put together my own collection.</p>}
+        </div>
+        {interactive && (
+          <div className="photo-filters" role="group" aria-label="Filter photos">
+            {(["All", ...photoCategories] as const).map((filter) => (
+              <button key={filter} type="button" aria-pressed={category === filter} onClick={() => setCategory(filter)}>
+                {filter}
+              </button>
+            ))}
+            <span className="photo-results" role="status">{visible.length} photos</span>
+          </div>
         )}
       </div>
-      {interactive && (
-        <div className="photo-filters" role="group" aria-label="Filter photos">
-          {(["All", ...photoCategories] as const).map((filter) => (
-            <button key={filter} type="button" aria-pressed={category === filter} onClick={() => setCategory(filter)}>
-              {filter}
-            </button>
-          ))}
-          <span className="photo-results" role="status">{visible.length} photos</span>
-        </div>
-      )}
-      <ul className="photo-grid" data-layout={category === "All" ? "mosaic" : "filtered"}>
+      <ul className="photo-grid">
         {visible.map((photo, index) => (
-          <li className="photo-tile" data-layout={photo.layout} key={photo.id}>
+          <li className="photo-tile" key={photo.id}>
             <a href={photo.src} aria-label={`View ${photo.title}`} onClick={(event) => openPhoto(event, index)}>
               <Image
                 src={photo.src}
                 alt={photo.alt}
-                fill
-                sizes={category !== "All" || photo.layout === "wide"
-                  ? "(max-width: 620px) 94vw, (max-width: 1300px) 62vw, 800px"
-                  : "(max-width: 620px) 94vw, 36vw"}
+                width={photo.width}
+                height={photo.height}
+                sizes="(max-width: 47.99rem) 45vw, (max-width: 86rem) 30vw, 392px"
               />
               <span className="photo-tile-caption" aria-hidden="true">
-                {photo.title}<Maximize2 size={17} />
+                <span>{photo.title}<small>{photo.category}</small></span>
+                <Maximize2 size={16} />
               </span>
             </a>
           </li>
@@ -86,13 +86,14 @@ export function PhotoGallery() {
             <form method="dialog">
               <button className="photo-lightbox-control" aria-label="Close photo"><X size={20} aria-hidden="true" /></button>
             </form>
-            <div className="photo-lightbox-image">
-              <Image src={selected.src} alt={selected.alt} fill sizes="(max-width: 650px) 92vw, 640px" />
-            </div>
+            <Image className="photo-lightbox-image" src={selected.src} alt={selected.alt} width={selected.width} height={selected.height} unoptimized />
             <div className="photo-lightbox-caption">
               <div aria-live="polite">
                 <h2 id="photo-lightbox-title">{selected.title}</h2>
                 <p>{selected.category}{selected.sample ? " · AI-generated sample" : ""}</p>
+                <a className="photo-original" href={selected.src} target="_blank" rel="noreferrer" aria-label={`Open ${selected.title} at full resolution in a new tab`}>
+                  {selected.width} × {selected.height} px <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
               </div>
               {visible.length > 1 && (
                 <div className="photo-lightbox-controls">

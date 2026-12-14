@@ -40,6 +40,6 @@ Edita `content/portfolio.ts` para cambiar las fichas, los perfiles profesionales
 
 ### Photography
 
-La galería de `/photography` lee `content/photography.ts` y sirve las imágenes locales desde `public/photography/`. Para publicar fotos propias, añade los archivos optimizados, actualiza el título, categoría, ruta y texto alternativo en el catálogo, y quita `sample: true` de las imágenes que reemplaces. La portada se configura en `hero`. El enlace de Instagram aparece cuando añades la URL pública a `instagramUrl`.
+La galería de `/photography` lee `content/photography.ts` y sirve las imágenes locales desde `public/photography/`. Para publicar fotos propias, añade los archivos a su resolución original y registra en el catálogo la ruta, el título, la categoría, el texto alternativo y las dimensiones en píxeles. Quita `sample: true` de las imágenes que reemplaces. La portada se configura en `hero`. La página adapta el tamaño de las vistas previas al dispositivo, conserva el encuadre y enlaza a los archivos en resolución original. El enlace de Instagram aparece cuando añades la URL pública a `instagramUrl`.
 
 Los premios de robótica se atribuyen al equipo. Consulta los [resultados oficiales de FIRST Global](https://first.global/press-releases/a-beautiful-week-in-panama-the-2025-first-global-challenge-concludes-awards-announced/).
