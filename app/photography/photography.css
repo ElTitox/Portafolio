@@ -305,3 +305,9 @@ summary.photo-collection-cover::-webkit-details-marker { display: none; }
   .photo-hero-copy .micro { color: #d6e1d8; }
   .photo-hero-copy > p:last-of-type { color: #f2eee7; }
 }
+@media (min-width: 64rem) {
+  .photo-gallery > .photo-mosaic { --photo-columns: 4; }
+}
+@media (min-width: 75rem) {
+  .photo-gallery > .photo-mosaic { --photo-columns: 5; }
+}

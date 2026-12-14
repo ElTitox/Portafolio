@@ -8,13 +8,20 @@ import { photoCategories, type PhotoCategory, type PhotoCollection, type Photogr
 import { MasonryList } from "./masonry-list";
 
 const subscribe = () => () => {};
-const photoSizes = "(max-width: 32rem) 91vw, (max-width: 56rem) 44vw, (max-width: 86rem) 30vw, 392px";
-const widePhotoSizes = "(max-width: 56rem) 91vw, (max-width: 86rem) 63vw, 820px";
+const collectionSizes = {
+  standard: "(max-width: 32rem) 91vw, (max-width: 56rem) 44vw, (max-width: 86rem) 30vw, 392px",
+  wide: "(max-width: 56rem) 91vw, (max-width: 86rem) 63vw, 820px",
+};
+const gallerySizes = {
+  standard: "(min-width: 86rem) 230px, (min-width: 75rem) 18vw, (min-width: 64rem) 22vw, (min-width: 56.01rem) 30vw, (min-width: 32.01rem) 44vw, 91vw",
+  wide: "(min-width: 86rem) 476px, (min-width: 75rem) 36vw, (min-width: 64rem) 45vw, (min-width: 56.01rem) 63vw, 91vw",
+};
 
 type PhotoSelection = { photos: readonly Photograph[]; index: number };
 
-function PhotoTile({ photo, onOpen }: {
+function PhotoTile({ photo, sizes, onOpen }: {
   photo: Photograph;
+  sizes: typeof gallerySizes;
   onOpen: (event: MouseEvent<HTMLAnchorElement>) => void;
 }) {
   const landscape = photo.width > photo.height;
@@ -27,7 +34,7 @@ function PhotoTile({ photo, onOpen }: {
   return (
     <li className="photo-tile" data-wide={landscape ? "" : undefined}>
       <a href={photo.src} aria-label={`View ${photo.title}`} onClick={onOpen}>
-        <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes={landscape ? widePhotoSizes : photoSizes} />
+        <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes={landscape ? sizes.wide : sizes.standard} />
       </a>
       {exposure.length > 0 && (
         <dl className="photo-exposure">
@@ -38,15 +45,16 @@ function PhotoTile({ photo, onOpen }: {
   );
 }
 
-function PhotoMosaic({ photos, label, onOpen }: {
+function PhotoMosaic({ photos, label, sizes = collectionSizes, onOpen }: {
   photos: readonly Photograph[];
   label: string;
+  sizes?: typeof gallerySizes;
   onOpen: (event: MouseEvent<HTMLAnchorElement>, photos: readonly Photograph[], index: number) => void;
 }) {
   return (
     <MasonryList label={label}>
       {photos.map((photo, index) => (
-        <PhotoTile key={photo.id} photo={photo} onOpen={(event) => onOpen(event, photos, index)} />
+        <PhotoTile key={photo.id} photo={photo} sizes={sizes} onOpen={(event) => onOpen(event, photos, index)} />
       ))}
     </MasonryList>
   );
@@ -55,7 +63,7 @@ function PhotoMosaic({ photos, label, onOpen }: {
 function CollectionCover({ cover, title, count }: { cover: Photograph; title: string; count: number }) {
   return (
     <>
-      <Image src={cover.src} alt="" width={cover.width} height={cover.height} sizes={cover.width > cover.height ? widePhotoSizes : photoSizes} />
+      <Image src={cover.src} alt="" width={cover.width} height={cover.height} sizes={cover.width > cover.height ? collectionSizes.wide : collectionSizes.standard} />
       <span className="photo-collection-caption">
         <span>{title}<small>{count} {count === 1 ? "photo" : "photos"}</small></span>
         <ArrowUpRight size={18} aria-hidden="true" />
@@ -115,7 +123,7 @@ export function PhotoGallery({ photos, collections }: { photos: readonly Photogr
           )}
         </div>
         {visible.length > 0
-          ? <PhotoMosaic photos={visible} label="Gallery photos" onOpen={openPhoto} />
+          ? <PhotoMosaic photos={visible} label="Gallery photos" sizes={gallerySizes} onOpen={openPhoto} />
           : <p className="photo-empty">No photos in this category yet.</p>}
       </section>
 
