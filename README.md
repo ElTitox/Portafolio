@@ -45,9 +45,9 @@ Edita `content/portfolio.ts` para cambiar las fichas, los perfiles profesionales
 3. Para agrupar fotos, sube los archivos dentro de una subcarpeta con el nombre de la colección. Por ejemplo, `landscapes/japan` y `portraits/japan` comparten el álbum **Japan**. `landscapes` ya tiene carpetas para Japan, Panama City y Chiriquí. Puedes crear otra con **Add file → Create new file** usando un nombre como `mi-album/.gitkeep` y luego subir las fotos a `mi-album`.
 4. Para cambiar la portada, deja una sola imagen panorámica en `cover`. Mientras esté vacía se usa la portada de muestra.
 
-Usa nombres descriptivos como `niebla-en-boquete.jpg`. La página usa el nombre para identificar cada foto, adapta la vista previa a la pantalla y conserva el original en el visor. GitHub permite hasta 25 MiB por archivo subido desde su interfaz web.
+Usa nombres descriptivos como `niebla-en-boquete.jpg`. La página usa el nombre para identificar cada foto y adapta las miniaturas a la pantalla. Al abrir una foto se reutiliza la miniatura de la galería. GitHub permite hasta 25 MiB por archivo subido desde su interfaz web.
 
-La galería lee la apertura, el ISO y la velocidad de obturación del EXIF de la foto exportada. Si el editor elimina esos datos, crea un `_details.json` en la misma carpeta. Sus campos son opcionales y se aplican al nombre de archivo exacto.
+Al abrir una foto, la galería muestra la apertura, el ISO y la velocidad de obturación que encuentra en el EXIF. Si el editor elimina esos datos, crea un `_details.json` en la misma carpeta. Sus campos son opcionales y se aplican al nombre de archivo exacto.
 
 ```json
 {

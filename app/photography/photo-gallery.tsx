@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { flushSync } from "react-dom";
 import { useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { photoCategories, type PhotoCategory, type PhotoCollection, type Photograph } from "../../content/photography";
@@ -13,34 +13,59 @@ const collectionSizes = {
   wide: "(max-width: 56rem) 91vw, (max-width: 86rem) 63vw, 820px",
 };
 const gallerySizes = {
-  standard: "(min-width: 64rem) 25vw, (min-width: 56.01rem) 33vw, (min-width: 32.01rem) 48vw, 96vw",
-  wide: "(min-width: 64rem) 50vw, (min-width: 56.01rem) 65vw, 96vw",
+  standard: "(min-width: 105rem) 365px, (min-width: 64rem) 23vw, (min-width: 56.01rem) 30vw, (min-width: 32.01rem) 45vw, 91vw",
+  wide: "(min-width: 105rem) 745px, (min-width: 64rem) 46vw, (min-width: 56.01rem) 61vw, 91vw",
 };
 
-type PhotoSelection = { photos: readonly Photograph[]; index: number };
-
-function PhotoTile({ photo, sizes, onOpen }: {
+type PhotoPreview = {
   photo: Photograph;
-  sizes: typeof gallerySizes;
-  onOpen: (event: MouseEvent<HTMLAnchorElement>) => void;
-}) {
-  const landscape = photo.width > photo.height;
+  trigger: HTMLButtonElement;
+  src: string;
+  srcSet?: string;
+  sizes?: string;
+};
+
+function transformFromFrame(box: DOMRect, frame: DOMRect) {
+  return `translate(${box.left - frame.left}px, ${box.top - frame.top}px) scale(${box.width / frame.width}, ${box.height / frame.height})`;
+}
+
+function canAnimatePreview(frame: HTMLElement) {
+  return typeof frame.animate === "function" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function PhotoExposure({ photo }: { photo: Photograph }) {
   const exposure = [
     ["Aperture", photo.exposure?.aperture],
     ["ISO", photo.exposure?.iso],
     ["Shutter speed", photo.exposure?.shutterSpeed],
   ].filter(([, value]) => value !== undefined);
 
+  if (exposure.length === 0 && !photo.sample) return null;
+
   return (
-    <li className="photo-tile" data-wide={landscape ? "" : undefined}>
-      <a href={photo.src} aria-label={`View ${photo.title}`} onClick={onOpen}>
-        <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes={landscape ? sizes.wide : sizes.standard} />
-      </a>
+    <figcaption className="photo-preview-caption">
       {exposure.length > 0 && (
-        <dl className="photo-exposure">
+        <dl className="photo-exposure" aria-label="Camera settings">
           {exposure.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
         </dl>
       )}
+      {photo.sample && <small>AI-generated sample</small>}
+    </figcaption>
+  );
+}
+
+function PhotoTile({ photo, sizes, onOpen }: {
+  photo: Photograph;
+  sizes: typeof gallerySizes;
+  onOpen?: (event: MouseEvent<HTMLButtonElement>, photo: Photograph) => void;
+}) {
+  const landscape = photo.width > photo.height;
+
+  return (
+    <li className="photo-tile" data-wide={landscape ? "" : undefined}>
+      <button type="button" aria-label={`View ${photo.title}`} aria-haspopup="dialog" disabled={!onOpen} onClick={(event) => onOpen?.(event, photo)}>
+        <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes={landscape ? sizes.wide : sizes.standard} />
+      </button>
     </li>
   );
 }
@@ -49,12 +74,12 @@ function PhotoMosaic({ photos, label, sizes = collectionSizes, onOpen }: {
   photos: readonly Photograph[];
   label: string;
   sizes?: typeof gallerySizes;
-  onOpen: (event: MouseEvent<HTMLAnchorElement>, photos: readonly Photograph[], index: number) => void;
+  onOpen?: (event: MouseEvent<HTMLButtonElement>, photo: Photograph) => void;
 }) {
   return (
     <MasonryList label={label}>
-      {photos.map((photo, index) => (
-        <PhotoTile key={photo.id} photo={photo} sizes={sizes} onOpen={(event) => onOpen(event, photos, index)} />
+      {photos.map((photo) => (
+        <PhotoTile key={photo.id} photo={photo} sizes={sizes} onOpen={onOpen} />
       ))}
     </MasonryList>
   );
@@ -74,13 +99,14 @@ function CollectionCover({ cover, title, count }: { cover: Photograph; title: st
 
 export function PhotoGallery({ photos, collections }: { photos: readonly Photograph[]; collections: readonly PhotoCollection[] }) {
   const [category, setCategory] = useState<PhotoCategory | "All">("All");
-  const [selection, setSelection] = useState<PhotoSelection | null>(null);
+  const [preview, setPreview] = useState<PhotoPreview | null>(null);
   const [album, setAlbum] = useState<PhotoCollection | null>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
+  const previewDialog = useRef<HTMLDialogElement>(null);
+  const previewFrame = useRef<HTMLElement>(null);
+  const previewAnimation = useRef<Animation | null>(null);
   const albumDialog = useRef<HTMLDialogElement>(null);
   const interactive = useSyncExternalStore(subscribe, () => true, () => false);
   const visible = category === "All" ? photos : photos.filter((photo) => photo.category === category);
-  const selected = selection?.photos[selection.index];
   const availableCollections = collections.filter((collection) => collection.photos.length > 0);
   const pendingCollections = collections.filter((collection) => collection.photos.length === 0);
 
@@ -91,19 +117,55 @@ export function PhotoGallery({ photos, collections }: { photos: readonly Photogr
     albumDialog.current.scrollTop = 0;
   }
 
-  function openPhoto(event: MouseEvent<HTMLAnchorElement>, photographSet: readonly Photograph[], index: number) {
-    if (!dialog.current?.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  function openPhoto(event: MouseEvent<HTMLButtonElement>, photo: Photograph) {
+    const trigger = event.currentTarget;
+    const source = trigger.querySelector("img");
+    const modal = previewDialog.current;
+    if (!source || !modal?.showModal || modal.open) return;
 
-    event.preventDefault();
-    flushSync(() => setSelection({ photos: photographSet, index }));
-    dialog.current.showModal();
+    const tile = source.getBoundingClientRect();
+    // Pin the optimized image selected by the browser for this tile.
+    flushSync(() => setPreview({
+      photo,
+      trigger,
+      src: source.currentSrc || source.src,
+      srcSet: source.currentSrc ? undefined : source.srcset,
+      sizes: source.currentSrc ? undefined : source.sizes,
+    }));
+    modal.showModal();
+    trigger.setAttribute("data-preview-open", "");
+
+    const frame = previewFrame.current;
+    if (!frame || !canAnimatePreview(frame) || !tile.width || !tile.height) return;
+
+    previewAnimation.current = frame.animate([
+      { transform: transformFromFrame(tile, frame.getBoundingClientRect()) },
+      { transform: "none" },
+    ], { duration: 360, easing: "cubic-bezier(.22, .75, .25, 1)" });
   }
 
-  function stepPhoto(direction: number) {
-    setSelection((current) => current && {
-      photos: current.photos,
-      index: (current.index + direction + current.photos.length) % current.photos.length,
-    });
+  function closePhoto() {
+    const modal = previewDialog.current;
+    if (!modal?.open || modal.hasAttribute("data-closing")) return;
+
+    const frame = previewFrame.current;
+    const tile = preview?.trigger.getBoundingClientRect();
+    if (!frame || !canAnimatePreview(frame) || !tile?.width || !tile.height || tile.bottom <= 0 || tile.top >= window.innerHeight) {
+      modal.close();
+      return;
+    }
+
+    const currentFrame = frame.getBoundingClientRect();
+    previewAnimation.current?.cancel();
+    const restingFrame = frame.getBoundingClientRect();
+
+    modal.setAttribute("data-closing", "");
+    const animation = frame.animate([
+      { transform: transformFromFrame(currentFrame, restingFrame) },
+      { transform: transformFromFrame(tile, restingFrame) },
+    ], { duration: 250, easing: "cubic-bezier(.34, .02, .6, 1)", fill: "forwards" });
+    previewAnimation.current = animation;
+    void animation.finished.then(() => modal.close(), () => {});
   }
 
   return (
@@ -123,7 +185,7 @@ export function PhotoGallery({ photos, collections }: { photos: readonly Photogr
           )}
         </div>
         {visible.length > 0
-          ? <PhotoMosaic photos={visible} label="Gallery photos" sizes={gallerySizes} onOpen={openPhoto} />
+          ? <PhotoMosaic photos={visible} label="Gallery photos" sizes={gallerySizes} onOpen={interactive ? openPhoto : undefined} />
           : <p className="photo-empty">No photos in this category yet.</p>}
       </section>
 
@@ -145,7 +207,7 @@ export function PhotoGallery({ photos, collections }: { photos: readonly Photogr
                   ) : (
                     <details className="photo-collection-fallback">
                       <summary className="photo-collection-cover">{cover}</summary>
-                      <PhotoMosaic photos={albumPhotos} label={`${title} photos`} onOpen={openPhoto} />
+                      <PhotoMosaic photos={albumPhotos} label={`${title} photos`} />
                     </details>
                   )}
                 </li>
@@ -185,41 +247,37 @@ export function PhotoGallery({ photos, collections }: { photos: readonly Photogr
       </dialog>
 
       <dialog
-        ref={dialog}
-        className="photo-lightbox"
-        aria-labelledby="photo-lightbox-title"
-        onClose={() => setSelection(null)}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) event.currentTarget.close();
+        ref={previewDialog}
+        className="photo-preview-dialog"
+        aria-labelledby="photo-preview-title"
+        onClose={(event) => {
+          previewAnimation.current?.cancel();
+          event.currentTarget.removeAttribute("data-closing");
+          preview?.trigger.removeAttribute("data-preview-open");
+          preview?.trigger.focus({ preventScroll: true });
+          setPreview(null);
         }}
-        onKeyDown={(event) => {
-          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        onClick={(event) => {
+          if (event.target === event.currentTarget) closePhoto();
+        }}
+        onCancel={(event) => {
           event.preventDefault();
-          stepPhoto(event.key === "ArrowLeft" ? -1 : 1);
+          closePhoto();
         }}
       >
-        {selection && selected && (
-          <div className="photo-lightbox-content">
-            <form method="dialog">
-              <button className="photo-gallery-control" aria-label="Close photo"><X size={20} aria-hidden="true" /></button>
-            </form>
-            <Image className="photo-lightbox-image" src={selected.src} alt={selected.alt} width={selected.width} height={selected.height} unoptimized />
-            <div className="photo-lightbox-caption">
-              <div aria-live="polite">
-                <h2 id="photo-lightbox-title">{selected.title}</h2>
-                <p>{selected.category}{selected.sample ? " · AI-generated sample" : ""}</p>
-                <a className="photo-original" href={selected.src} target="_blank" rel="noreferrer" aria-label={`Open ${selected.title} at full resolution in a new tab`}>
-                  {selected.width} × {selected.height} px <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
-              </div>
-              {selection.photos.length > 1 && (
-                <div className="photo-lightbox-controls">
-                  <button type="button" className="photo-gallery-control" aria-label="Previous photo" onClick={() => stepPhoto(-1)}><ChevronLeft size={20} aria-hidden="true" /></button>
-                  <button type="button" className="photo-gallery-control" aria-label="Next photo" onClick={() => stepPhoto(1)}><ChevronRight size={20} aria-hidden="true" /></button>
-                </div>
-              )}
-            </div>
-          </div>
+        {preview && (
+          <figure
+            ref={previewFrame}
+            className="photo-preview-frame"
+            style={{ width: `min(calc(100vw - 2rem), 48rem, ${72 * preview.photo.width / preview.photo.height}dvh)` }}
+          >
+            <h2 className="photo-preview-title" id="photo-preview-title">{preview.photo.title}</h2>
+            <img src={preview.src} srcSet={preview.srcSet} sizes={preview.sizes} alt={preview.photo.alt} width={preview.photo.width} height={preview.photo.height} draggable={false} />
+            <button type="button" className="photo-gallery-control photo-preview-close" aria-label="Close photo" onClick={closePhoto}>
+              <X size={19} aria-hidden="true" />
+            </button>
+            <PhotoExposure photo={preview.photo} />
+          </figure>
         )}
       </dialog>
     </>
