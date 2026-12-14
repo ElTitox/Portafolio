@@ -1,20 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { flushSync } from "react-dom";
-import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
+import { useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { photoCategories, type PhotoCategory, type PhotoCollection, type Photograph } from "../../content/photography";
 
 const subscribe = () => () => {};
-const gallerySizes = "(max-width: 32rem) 91vw, (max-width: 61rem) 44vw, (max-width: 86rem) 30vw, 392px";
-const collectionSizes = "(max-width: 32rem) 91vw, (max-width: 54rem) 44vw, 30vw";
+const photoSizes = "(max-width: 32rem) 91vw, (max-width: 56rem) 44vw, (max-width: 86rem) 30vw, 392px";
 
 type PhotoSelection = { photos: readonly Photograph[]; index: number };
 
-function PhotoTile({ photo, sizes, onOpen }: {
+function PhotoTile({ photo, onOpen }: {
   photo: Photograph;
-  sizes: string;
   onOpen: (event: MouseEvent<HTMLAnchorElement>) => void;
 }) {
   const exposure = [
@@ -26,7 +24,7 @@ function PhotoTile({ photo, sizes, onOpen }: {
   return (
     <li className="photo-tile">
       <a href={photo.src} aria-label={`View ${photo.title}`} onClick={onOpen}>
-        <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes={sizes} />
+        <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes={photoSizes} />
       </a>
       {exposure.length > 0 && (
         <dl className="photo-exposure">
@@ -37,44 +35,49 @@ function PhotoTile({ photo, sizes, onOpen }: {
   );
 }
 
+function PhotoMosaic({ photos, label, onOpen }: {
+  photos: readonly Photograph[];
+  label: string;
+  onOpen: (event: MouseEvent<HTMLAnchorElement>, photos: readonly Photograph[], index: number) => void;
+}) {
+  return (
+    <ul className="photo-mosaic" role="list" aria-label={label}>
+      {photos.map((photo, index) => (
+        <PhotoTile key={photo.id} photo={photo} onOpen={(event) => onOpen(event, photos, index)} />
+      ))}
+    </ul>
+  );
+}
+
+function CollectionCover({ cover, title, count }: { cover: Photograph; title: string; count: number }) {
+  return (
+    <>
+      <Image src={cover.src} alt="" width={cover.width} height={cover.height} sizes={photoSizes} />
+      <span className="photo-collection-caption">
+        <span>{title}<small>{count} {count === 1 ? "photo" : "photos"}</small></span>
+        <ArrowUpRight size={18} aria-hidden="true" />
+      </span>
+    </>
+  );
+}
+
 export function PhotoGallery({ photos, collections }: { photos: readonly Photograph[]; collections: readonly PhotoCollection[] }) {
   const [category, setCategory] = useState<PhotoCategory | "All">("All");
   const [selection, setSelection] = useState<PhotoSelection | null>(null);
-  const [stripEdges, setStripEdges] = useState({ previous: false, next: false });
-  const strip = useRef<HTMLUListElement>(null);
+  const [album, setAlbum] = useState<PhotoCollection | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const albumDialog = useRef<HTMLDialogElement>(null);
   const interactive = useSyncExternalStore(subscribe, () => true, () => false);
   const visible = category === "All" ? photos : photos.filter((photo) => photo.category === category);
   const selected = selection?.photos[selection.index];
-  const hasScrollControls = stripEdges.previous || stripEdges.next;
+  const availableCollections = collections.filter((collection) => collection.photos.length > 0);
+  const pendingCollections = collections.filter((collection) => collection.photos.length === 0);
 
-  useEffect(() => {
-    const rail = strip.current;
-    if (!rail) return;
-
-    const measure = () => {
-      const previous = rail.scrollLeft > 1;
-      const next = rail.scrollWidth - rail.clientWidth - rail.scrollLeft > 1;
-      setStripEdges((edges) => edges.previous === previous && edges.next === next ? edges : { previous, next });
-    };
-
-    const observer = new ResizeObserver(measure);
-    observer.observe(rail);
-    rail.addEventListener("scroll", measure, { passive: true });
-    return () => {
-      observer.disconnect();
-      rail.removeEventListener("scroll", measure);
-    };
-  }, [visible.length]);
-
-  function moveStrip(direction: number) {
-    const rail = strip.current;
-    const first = rail?.children[0];
-    const second = rail?.children[1];
-    if (!rail || !first || !second) return;
-
-    const distance = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
-    rail.scrollBy({ left: distance * direction });
+  function openAlbum(collection: PhotoCollection) {
+    if (!albumDialog.current) return;
+    flushSync(() => setAlbum(collection));
+    albumDialog.current.showModal();
+    albumDialog.current.scrollTop = 0;
   }
 
   function openPhoto(event: MouseEvent<HTMLAnchorElement>, photographSet: readonly Photograph[], index: number) {
@@ -100,11 +103,7 @@ export function PhotoGallery({ photos, collections }: { photos: readonly Photogr
           {interactive && (
             <div className="photo-filters" role="group" aria-label="Filter photos">
               {(["All", ...photoCategories] as const).map((filter) => (
-                <button key={filter} type="button" aria-pressed={category === filter} onClick={() => {
-                  if (category === filter) return;
-                  strip.current?.scrollTo({ left: 0, behavior: "instant" });
-                  setCategory(filter);
-                }}>
+                <button key={filter} type="button" aria-pressed={category === filter} onClick={() => setCategory(filter)}>
                   {filter}
                 </button>
               ))}
@@ -112,49 +111,66 @@ export function PhotoGallery({ photos, collections }: { photos: readonly Photogr
             </div>
           )}
         </div>
-        <ul className="photo-strip" ref={strip} id="photo-strip" aria-label="Gallery photos" data-interactive={interactive}>
-          {visible.map((photo, index) => (
-            <PhotoTile key={photo.id} photo={photo} sizes={gallerySizes} onOpen={(event) => openPhoto(event, visible, index)} />
-          ))}
-        </ul>
-        {visible.length === 0 && <p className="photo-empty">No photos in this category yet.</p>}
-        {hasScrollControls && (
-          <div className="photo-strip-controls" aria-label="Browse gallery" role="group">
-            <button type="button" className="photo-gallery-control" aria-controls="photo-strip" aria-label="Scroll to previous photos" disabled={!stripEdges.previous} onClick={() => moveStrip(-1)}>
-              <ChevronLeft size={19} aria-hidden="true" />
-            </button>
-            <button type="button" className="photo-gallery-control" aria-controls="photo-strip" aria-label="Scroll to next photos" disabled={!stripEdges.next} onClick={() => moveStrip(1)}>
-              <ChevronRight size={19} aria-hidden="true" />
-            </button>
-          </div>
-        )}
+        {visible.length > 0
+          ? <PhotoMosaic photos={visible} label="Gallery photos" onOpen={openPhoto} />
+          : <p className="photo-empty">No photos in this category yet.</p>}
       </section>
 
       <section className="container photo-collections" id="collections" aria-labelledby="photo-collections-title">
         <h2 id="photo-collections-title">Collections</h2>
-        <ul className="photo-collection-list">
-          {collections.map(({ title, photos: collectionPhotos }) => (
-            <li key={title}>
-              {collectionPhotos.length > 0 ? (
-                <details name="photo-collections">
-                  <summary className="photo-collection-row">
-                    <span>{title}</span>
-                    <small>{collectionPhotos.length} {collectionPhotos.length === 1 ? "photo" : "photos"}</small>
-                    <ChevronDown size={18} aria-hidden="true" />
-                  </summary>
-                  <ul className="photo-collection-grid">
-                    {collectionPhotos.map((photo, index) => (
-                      <PhotoTile key={photo.id} photo={photo} sizes={collectionSizes} onOpen={(event) => openPhoto(event, collectionPhotos, index)} />
-                    ))}
-                  </ul>
-                </details>
-              ) : (
-                <p className="photo-collection-row"><span>{title}</span><small>Coming soon</small></p>
-              )}
-            </li>
-          ))}
-        </ul>
+        {availableCollections.length > 0 && (
+          <ul className="photo-mosaic" role="list" aria-label="Collection covers">
+            {availableCollections.map((collection) => {
+              const { title, photos: albumPhotos } = collection;
+              const cover = <CollectionCover cover={albumPhotos[0]} title={title} count={albumPhotos.length} />;
+
+              return (
+                <li key={title}>
+                  {interactive ? (
+                    <button type="button" className="photo-collection-cover" aria-haspopup="dialog" onClick={() => openAlbum(collection)}>
+                      {cover}
+                    </button>
+                  ) : (
+                    <details className="photo-collection-fallback">
+                      <summary className="photo-collection-cover">{cover}</summary>
+                      <PhotoMosaic photos={albumPhotos} label={`${title} photos`} onOpen={openPhoto} />
+                    </details>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        {pendingCollections.length > 0 && (
+          <ul className="photo-collection-pending" role="list" aria-label="Upcoming collections">
+            {pendingCollections.map(({ title }) => (
+              <li key={title}><span>{title}</span><small>Coming soon</small></li>
+            ))}
+          </ul>
+        )}
       </section>
+
+      <dialog
+        ref={albumDialog}
+        className="photo-album-dialog"
+        aria-labelledby="photo-album-title"
+        onClose={() => setAlbum(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        {album && (
+          <div className="photo-album-content">
+            <header className="photo-album-header">
+              <h2 id="photo-album-title">{album.title}</h2>
+              <form method="dialog">
+                <button className="photo-gallery-control" aria-label="Close collection"><X size={20} aria-hidden="true" /></button>
+              </form>
+            </header>
+            <PhotoMosaic photos={album.photos} label={`${album.title} photos`} onOpen={openPhoto} />
+          </div>
+        )}
+      </dialog>
 
       <dialog
         ref={dialog}
