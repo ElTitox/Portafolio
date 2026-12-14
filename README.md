@@ -40,6 +40,24 @@ Edita `content/portfolio.ts` para cambiar las fichas, los perfiles profesionales
 
 ### Photography
 
-La galería de `/photography` lee `content/photography.ts` y sirve las imágenes locales desde `public/photography/`. Para publicar fotos propias, añade los archivos a su resolución original y registra en el catálogo la ruta, el título, la categoría, el texto alternativo y las dimensiones en píxeles. Quita `sample: true` de las imágenes que reemplaces. La portada se configura en `hero`. La página adapta el tamaño de las vistas previas al dispositivo, conserva el encuadre y enlaza a los archivos en resolución original. El enlace de Instagram aparece cuando añades la URL pública a `instagramUrl`.
+1. Abre la carpeta de [subidas en GitHub](https://github.com/ElTitox/Portafolio/tree/main/public/photography/uploads) y entra en `portraits`, `landscapes` o `sports`.
+2. Pulsa **Add file → Upload files**, arrastra tus JPG, PNG, WebP o AVIF y confirma con **Commit changes** en `main`. Vercel actualiza la galería después de cada subida. Si subes tus primeras fotos, reemplazan las muestras de la galería.
+3. Para agrupar fotos, sube los archivos dentro de una subcarpeta con el nombre de la colección. Por ejemplo, `landscapes/japan` y `portraits/japan` comparten el álbum **Japan**. `landscapes` ya tiene carpetas para Japan, Panama City y Chiriquí. Puedes crear otra con **Add file → Create new file** usando un nombre como `mi-album/.gitkeep` y luego subir las fotos a `mi-album`.
+4. Para cambiar la portada, deja una sola imagen panorámica en `cover`. Mientras esté vacía se usa la portada de muestra.
+
+Usa nombres descriptivos como `niebla-en-boquete.jpg`. La página usa el nombre para identificar cada foto, adapta la vista previa a la pantalla y conserva el original en el visor. GitHub permite hasta 25 MiB por archivo subido desde su interfaz web.
+
+La galería lee la apertura, el ISO y la velocidad de obturación del EXIF de la foto exportada. Si el editor elimina esos datos, crea un `_details.json` en la misma carpeta. Sus campos son opcionales y se aplican al nombre de archivo exacto.
+
+```json
+{
+  "niebla-en-boquete.jpg": {
+    "alt": "Morning fog over the hills of Boquete",
+    "aperture": "f/1.8",
+    "iso": 400,
+    "shutterSpeed": "1/100 s"
+  }
+}
+```
 
 Los premios de robótica se atribuyen al equipo. Consulta los [resultados oficiales de FIRST Global](https://first.global/press-releases/a-beautiful-week-in-panama-the-2025-first-global-challenge-concludes-awards-announced/).

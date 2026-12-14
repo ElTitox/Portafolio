@@ -20,14 +20,15 @@
 }
 
 :root:has(.photography) {
-  --color-background: #101614;
-  --color-surface: #18211d;
-  --color-raised: #25312c;
-  --color-border: rgba(219, 230, 221, 0.16);
-  --color-text: #f1eee6;
-  --color-muted: #acb6af;
+  color-scheme: light;
+  --color-background: #f6f3ed;
+  --color-surface: #eee9e0;
+  --color-raised: #e8e2d6;
+  --color-border: #27352c2b;
+  --color-text: #202820;
+  --color-muted: #535d53;
   --color-accent: #385b4c;
   --color-accent-hover: #55806d;
-  --color-accent-text: #b0ccbe;
-  --glass-highlight: rgba(224, 239, 226, 0.2);
+  --color-accent-text: #365b4b;
+  --glass-highlight: #fffdf5b3;
 }

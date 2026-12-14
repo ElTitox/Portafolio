@@ -1,15 +1,16 @@
 "use client";
 
-import { ArrowUpRight, BriefcaseBusiness, Mail, X } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, Camera, Mail, X } from "lucide-react";
 import { useId, useRef } from "react";
 import { profile } from "../../content/portfolio";
 
 type ContactButtonProps = {
   label: string;
   className?: string;
+  instagramUrl?: string;
 };
 
-export function ContactButton({ label, className = "" }: ContactButtonProps) {
+export function ContactButton({ label, className = "", instagramUrl }: ContactButtonProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const id = useId();
 
@@ -57,6 +58,15 @@ export function ContactButton({ label, className = "" }: ContactButtonProps) {
                 <ArrowUpRight size={17} aria-hidden="true" />
               </a>
             </li>
+            {instagramUrl && (
+              <li>
+                <a href={instagramUrl}>
+                  <Camera size={19} aria-hidden="true" />
+                  Instagram
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              </li>
+            )}
           </ul>
         </div>
       </dialog>

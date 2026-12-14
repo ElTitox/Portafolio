@@ -1,6 +1,6 @@
 "use client";
 
-import { BriefcaseBusiness, Camera, GitBranch, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, GitBranch, Mail, MapPin } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { photography } from "../../content/photography";
 import { profile } from "../../content/portfolio";
@@ -11,26 +11,20 @@ export function SiteFooter() {
 
   if (pathname === "/photography") {
     return (
-      <footer className="container photo-footer" id="contact">
-        <div className="photo-footer-inner">
-          <div>
+      <footer className="photo-footer" id="contact">
+        <div className="container">
+          <div className="photo-footer-inner">
             <h2>Have a photo idea?</h2>
-            <p>If you have a shoot in mind, feel free to tell me about it.</p>
-            <ContactButton label="Say hello" className="photo-contact-button" />
-          </div>
-          {photography.instagramUrl ? (
-            <a className="photo-social" href={photography.instagramUrl}>
-              <Camera size={21} aria-hidden="true" /> Instagram
-            </a>
-          ) : (
-            <div className="photo-social">
-              <Camera size={21} aria-hidden="true" />
-              <span>Instagram<small>Coming soon</small></span>
+            <div>
+              <p>Photography is a hobby for me. If you like my work and have something in mind, I’m open to the occasional paid shoot.</p>
+              <ContactButton label="Say hello" className="photo-contact-button" instagramUrl={photography.instagram.url} />
             </div>
-          )}
-        </div>
-        <div className="photo-footer-meta">
-          <small>© 2026 {profile.name}</small>
+          </div>
+          <div className="photo-footer-meta">
+            <small>© 2026 {profile.name} <span aria-hidden="true">·</span>{" "}
+              <a href={photography.instagram.url}>{photography.instagram.name} <ArrowUpRight size={12} aria-hidden="true" /></a>
+            </small>
+          </div>
         </div>
       </footer>
     );

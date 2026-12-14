@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
+import { photography } from "../../content/photography";
 import { profile } from "../../content/portfolio";
 import { ContactButton } from "./contact-button";
 import { PortfolioSwitch } from "./portfolio-switch";
@@ -15,6 +16,7 @@ const engineeringSections = [
 
 const photographySections = [
   { id: "gallery", label: "Gallery" },
+  { id: "collections", label: "Collections" },
   { id: "contact", label: "Contact" },
 ] as const;
 
@@ -52,7 +54,7 @@ function getActiveSection() {
   const headerBottom = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
   const readingLine = headerBottom + Math.min(window.innerHeight * 0.16, 112);
   const sectionsFromBottom = pathname === "/photography"
-    ? ["contact", "gallery"]
+    ? ["contact", "collections", "gallery"]
     : ["contact", "about", "capabilities", "projects"];
   return sectionsFromBottom.find((id) => {
     const section = document.getElementById(id);
@@ -89,7 +91,7 @@ export function SiteHeader() {
             );
           })}
         </nav>
-        <ContactButton label={isPhotography ? "Say hello" : "Let’s talk"} className="header-cta" />
+        <ContactButton label={isPhotography ? "Say hello" : "Let’s talk"} className="header-cta" instagramUrl={isPhotography ? photography.instagram.url : undefined} />
       </div>
     </header>
   );

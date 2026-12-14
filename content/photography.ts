@@ -2,32 +2,35 @@ export const photoCategories = ["Portraits", "Landscapes", "Sports"] as const;
 
 export type PhotoCategory = (typeof photoCategories)[number];
 
-type PhotoImage = {
+export type PhotoImage = {
   src: string;
   alt: string;
   width: number;
   height: number;
-  sample?: boolean;
 };
 
-type Photograph = PhotoImage & {
+export type Photograph = PhotoImage & {
   id: string;
   title: string;
   category: PhotoCategory;
+  sample?: boolean;
+  exposure?: { aperture?: string; iso?: number; shutterSpeed?: string };
 };
 
+export type PhotoCollection = { title: string; photos: readonly Photograph[] };
+
 export const photography: {
-  instagramUrl: string | null;
+  instagram: { name: string; url: string };
   hero: PhotoImage;
   photos: readonly Photograph[];
+  collections: readonly { id: string; title: string; photoIds: readonly string[] }[];
 } = {
-  instagramUrl: null,
+  instagram: { name: "Snaps by Jace", url: "https://www.instagram.com/snapzbyjazze/" },
   hero: {
     src: "/photography/coastline-hero.webp",
     alt: "Black-and-white portrait of a woman on a windy Pacific coastline.",
     width: 2172,
     height: 724,
-    sample: true,
   },
   photos: [
     {
@@ -90,5 +93,11 @@ export const photography: {
       height: 512,
       sample: true,
     },
+  ],
+  collections: [
+    { id: "landscapes", title: "Landscapes", photoIds: ["cloud-line", "pacific-tide"] },
+    { id: "japan", title: "Japan", photoIds: [] },
+    { id: "panama-city", title: "Panama City", photoIds: [] },
+    { id: "chiriqui", title: "Chiriquí", photoIds: [] },
   ],
 };
