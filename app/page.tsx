@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import { profile, projects } from "../content/portfolio";
 import { ProjectIndex } from "./components/project-index";
-import { SiteHeader } from "./components/site-header";
+import { MatrixTrail } from "./components/matrix-trail";
 
 const profileHighlights = [
   { icon: Blocks, value: projects.length, label: "Documented projects" },
@@ -36,7 +36,7 @@ const steps = [
 export default function Home() {
   return (
     <>
-      <SiteHeader />
+      <MatrixTrail />
       <main className="container landing" id="main-content">
         <section className="hero" id="home" aria-labelledby="hero-title">
           <div className="hero-visual">

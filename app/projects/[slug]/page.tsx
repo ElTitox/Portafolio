@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { firstGlobalResults, projects } from "../../../content/portfolio";
-import { SiteHeader } from "../../components/site-header";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -32,7 +31,6 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <>
-      <SiteHeader />
       <main className="container case-study" id="main-content">
         <Link href="/#projects">Back to projects</Link>
         <h1>{project.title}</h1>

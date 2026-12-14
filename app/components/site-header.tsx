@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
 import { profile } from "../../content/portfolio";
 import { ContactButton } from "./contact-button";
+import { PortfolioSwitch } from "./portfolio-switch";
 
 const sections = [
   { id: "projects", label: "Work" },
@@ -57,7 +57,6 @@ function getActiveSection() {
 export function SiteHeader() {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const isPhotography = pathname === "/photography" || pathname.startsWith("/photography/");
   const active = useSyncExternalStore(
     subscribeToNavigation,
     getActiveSection,
@@ -70,14 +69,7 @@ export function SiteHeader() {
         <a className="wordmark" href={isHome ? "#home" : "/"} aria-label={profile.name + " home"}>
           {profile.initials}
         </a>
-        <nav className="portfolio-switch" aria-label="Portfolio sections">
-          <Link href="/" aria-current={isPhotography ? undefined : isHome ? "page" : "location"}>
-            Engineering
-          </Link>
-          <Link href="/photography" aria-current={isPhotography ? "page" : undefined}>
-            Photography
-          </Link>
-        </nav>
+        <PortfolioSwitch pathname={pathname} />
         <nav className="site-nav" aria-label="Main navigation">
           {sections.map(({ id, label }) => {
             const href = isHome || id === "contact" ? `#${id}` : `/#${id}`;

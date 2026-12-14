@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { SiteHeader } from "../components/site-header";
 
 export const metadata: Metadata = {
   title: "Photography",
@@ -9,7 +8,6 @@ export const metadata: Metadata = {
 export default function PhotographyPage() {
   return (
     <>
-      <SiteHeader />
       <main className="container photography" id="main-content">
         <div>
           <h1>Photography</h1>

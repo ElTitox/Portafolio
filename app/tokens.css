@@ -10,9 +10,24 @@
   --color-accent-hover: #a6262d;
   --color-accent-text: #d18185;
   --color-glow: rgba(139, 30, 36, 0.16);
+  --color-on-accent: #fdfbfc;
+  --glass-highlight: rgba(255, 255, 255, 0.2);
   --font-display: "Anton", "Arial Narrow", sans-serif;
   --font-body: "Geist Variable", system-ui, sans-serif;
   --font-serif: "Cormorant Garamond Variable", Georgia, serif;
   --container: 76rem;
   --gutter: clamp(1.1rem, 4.8vw, 4.4rem);
+}
+
+:root:has(.photography) {
+  color-scheme: light;
+  --color-background: #fff;
+  --color-surface: #f5f4f1;
+  --color-raised: #ebe9e5;
+  --color-border: rgba(28, 26, 31, 0.13);
+  --color-text: #1c1a1f;
+  --color-muted: #605b63;
+  --color-accent-text: #8b1e24;
+  --color-glow: rgba(139, 30, 36, 0.09);
+  --glass-highlight: rgba(255, 255, 255, 0.85);
 }

@@ -5,6 +5,7 @@ import "@fontsource-variable/cormorant-garamond";
 import "@fontsource-variable/geist";
 import { profile } from "../content/portfolio";
 import { ContactButton } from "./components/contact-button";
+import { SiteHeader } from "./components/site-header";
 import "./globals.css";
 
 const description = "José Gutiérrez’s portfolio of robotics, embedded systems, and web development projects.";
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <body>
         <a className="skip-link" href="#main-content">Skip to content</a>
+        <SiteHeader />
         {children}
         <footer className="container footer" id="contact">
           <span className="legacy-anchor" id="contacto" aria-hidden="true" />
