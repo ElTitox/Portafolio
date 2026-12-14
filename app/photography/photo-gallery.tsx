@@ -108,7 +108,6 @@ export function PhotoGallery({ photos, collections }: { photos: readonly Photogr
   const interactive = useSyncExternalStore(subscribe, () => true, () => false);
   const visible = category === "All" ? photos : photos.filter((photo) => photo.category === category);
   const availableCollections = collections.filter((collection) => collection.photos.length > 0);
-  const pendingCollections = collections.filter((collection) => collection.photos.length === 0);
 
   function openAlbum(collection: PhotoCollection) {
     if (!albumDialog.current) return;
@@ -214,13 +213,6 @@ export function PhotoGallery({ photos, collections }: { photos: readonly Photogr
               );
             })}
           </MasonryList>
-        )}
-        {pendingCollections.length > 0 && (
-          <ul className="photo-collection-pending" role="list" aria-label="Upcoming collections">
-            {pendingCollections.map(({ title }) => (
-              <li key={title}><span>{title}</span><small>Coming soon</small></li>
-            ))}
-          </ul>
         )}
       </section>
 

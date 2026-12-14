@@ -95,6 +95,7 @@ export const photography: {
     },
   ],
   collections: [
+    { id: "fgc-2025", title: "FGC 2025", photoIds: [] },
     { id: "landscapes", title: "Landscapes", photoIds: ["cloud-line", "pacific-tide"] },
     { id: "japan", title: "Japan", photoIds: [] },
     { id: "panama-city", title: "Panama City", photoIds: [] },
