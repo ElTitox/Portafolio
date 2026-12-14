@@ -6,14 +6,17 @@ import { profile } from "../../content/portfolio";
 import { ContactButton } from "./contact-button";
 import { PortfolioSwitch } from "./portfolio-switch";
 
-const sections = [
+const engineeringSections = [
   { id: "projects", label: "Work" },
   { id: "capabilities", label: "Capabilities" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ] as const;
 
-const sectionsFromBottom = ["contact", "about", "capabilities", "projects"] as const;
+const photographySections = [
+  { id: "gallery", label: "Gallery" },
+  { id: "contact", label: "Contact" },
+] as const;
 
 function subscribeToNavigation(onChange: () => void) {
   window.addEventListener("scroll", onChange, { passive: true });
@@ -35,7 +38,7 @@ function sectionForPath(pathname: string) {
 
 function getActiveSection() {
   const { pathname, hash } = window.location;
-  if (pathname !== "/") {
+  if (pathname !== "/" && pathname !== "/photography") {
     return hash === "#contact" || hash === "#contacto"
       ? "contact"
       : sectionForPath(pathname);
@@ -48,6 +51,9 @@ function getActiveSection() {
 
   const headerBottom = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
   const readingLine = headerBottom + Math.min(window.innerHeight * 0.16, 112);
+  const sectionsFromBottom = pathname === "/photography"
+    ? ["contact", "gallery"]
+    : ["contact", "about", "capabilities", "projects"];
   return sectionsFromBottom.find((id) => {
     const section = document.getElementById(id);
     return section && section.getBoundingClientRect().top <= readingLine;
@@ -57,6 +63,8 @@ function getActiveSection() {
 export function SiteHeader() {
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const isPhotography = pathname === "/photography";
+  const sections = isPhotography ? photographySections : engineeringSections;
   const active = useSyncExternalStore(
     subscribeToNavigation,
     getActiveSection,
@@ -72,7 +80,7 @@ export function SiteHeader() {
         <PortfolioSwitch pathname={pathname} />
         <nav className="site-nav" aria-label="Main navigation">
           {sections.map(({ id, label }) => {
-            const href = isHome || id === "contact" ? `#${id}` : `/#${id}`;
+            const href = isHome || isPhotography || id === "contact" ? `#${id}` : `/#${id}`;
 
             return (
               <a key={id} href={href} aria-current={active === id ? "location" : undefined}>
@@ -81,7 +89,7 @@ export function SiteHeader() {
             );
           })}
         </nav>
-        <ContactButton label="Let’s talk" className="header-cta" />
+        <ContactButton label={isPhotography ? "Say hello" : "Let’s talk"} className="header-cta" />
       </div>
     </header>
   );

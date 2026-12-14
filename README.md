@@ -38,4 +38,8 @@ npm run build
 
 Edita `content/portfolio.ts` para cambiar las fichas, los perfiles profesionales y las habilidades. Las secciones principales están en `app/page.tsx` y los colores y fuentes en `app/tokens.css`.
 
+### Photography
+
+La galería de `/photography` lee `content/photography.ts` y sirve las imágenes locales desde `public/photography/`. Para publicar fotos propias, añade los archivos optimizados, actualiza el título, categoría, ruta y texto alternativo en el catálogo, y quita `sample: true` de las imágenes que reemplaces. La portada se configura en `hero`. El enlace de Instagram aparece cuando añades la URL pública a `instagramUrl`.
+
 Los premios de robótica se atribuyen al equipo. Consulta los [resultados oficiales de FIRST Global](https://first.global/press-releases/a-beautiful-week-in-panama-the-2025-first-global-challenge-concludes-awards-announced/).

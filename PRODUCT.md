@@ -24,7 +24,8 @@ José está al inicio de su carrera y quiere mostrar que aprende rápido y se ad
 - El repositorio usa Next.js, React y TypeScript. El contenido de perfil y proyectos se mantiene en `content/portfolio.ts`.
 - Las tecnologías que se destaquen deben partir del perfil y del trabajo que José pueda explicar. El perfil actual incluye Python, C/C++, JavaScript, Arduino, ESP32, React, Next.js, Tailwind CSS, SQL, PostgreSQL y Supabase. La prioridad entre ellas queda abierta.
 - Mostrar tres proyectos públicos destacados. Los proyectos pendientes de publicación quedan fuera de la galería hasta que José pueda compartirlos.
-- Engineering reúne el trabajo técnico. Photography tiene una sección propia para incorporar la primera colección de fotos.
+- Engineering reúne el trabajo técnico. Photography es una galería personal de aficionado centrada en retratos, paisajes y deportes. José está abierto a conversar si alguien tiene una idea para una sesión.
+- La galería usa imágenes de muestra identificadas como tales mientras José prepara su primera colección. La cuenta de Instagram está pendiente.
 
 ## Brand Commitments
 

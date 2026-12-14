@@ -268,23 +268,6 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 .case-photo img { display: block; width: 100%; height: auto; border-radius: .55rem; }
 .case-photo figcaption { margin-top: .5rem; }
 .case-sections { display: grid; gap: 1.3rem; margin-bottom: 1.25rem; }
-.photography {
-  display: grid;
-  align-items: center;
-  min-height: clamp(22rem, 60svh, 38rem);
-  padding-block: 3.5rem;
-  border-bottom: 1px solid var(--color-border);
-}
-.photography h1 {
-  font: 400 clamp(2.4rem, 9vw, 7.5rem)/.95 var(--font-display);
-  letter-spacing: -.015em;
-  text-transform: uppercase;
-}
-.photography p { margin-top: 1.1rem; color: var(--color-muted); }
-:root:has(.photography) .contact-banner {
-  background: linear-gradient(122deg, var(--color-glow), transparent 48%), var(--color-surface);
-}
-
 @property --liquid-radius {
   syntax: "<length>";
   inherits: false;
