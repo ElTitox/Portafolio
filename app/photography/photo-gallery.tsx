@@ -13,8 +13,8 @@ const collectionSizes = {
   wide: "(max-width: 56rem) 91vw, (max-width: 86rem) 63vw, 820px",
 };
 const gallerySizes = {
-  standard: "(min-width: 86rem) 230px, (min-width: 75rem) 18vw, (min-width: 64rem) 22vw, (min-width: 56.01rem) 30vw, (min-width: 32.01rem) 44vw, 91vw",
-  wide: "(min-width: 86rem) 476px, (min-width: 75rem) 36vw, (min-width: 64rem) 45vw, (min-width: 56.01rem) 63vw, 91vw",
+  standard: "(min-width: 64rem) 25vw, (min-width: 56.01rem) 33vw, (min-width: 32.01rem) 48vw, 96vw",
+  wide: "(min-width: 64rem) 50vw, (min-width: 56.01rem) 65vw, 96vw",
 };
 
 type PhotoSelection = { photos: readonly Photograph[]; index: number };
@@ -108,7 +108,7 @@ export function PhotoGallery({ photos, collections }: { photos: readonly Photogr
 
   return (
     <>
-      <section className="container photo-gallery" id="gallery" aria-labelledby="photo-gallery-title">
+      <section className="photo-gallery" id="gallery" aria-labelledby="photo-gallery-title">
         <div className="photo-gallery-header">
           <h2 id="photo-gallery-title">Gallery</h2>
           {interactive && (
