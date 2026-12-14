@@ -34,6 +34,16 @@ export const photography: {
   },
   photos: [
     {
+      id: "cloud-line",
+      title: "Cloud Line",
+      category: "Landscapes",
+      src: "/photography/cloud-line-horizontal.webp",
+      alt: "Morning fog fills a wide valley between forested ridges.",
+      width: 1536,
+      height: 1024,
+      sample: true,
+    },
+    {
       id: "window-light",
       title: "Window Light",
       category: "Portraits",
@@ -41,16 +51,6 @@ export const photography: {
       alt: "A woman with curly hair sits beside a tall window and looks toward the light.",
       width: 1024,
       height: 1536,
-      sample: true,
-    },
-    {
-      id: "cloud-line",
-      title: "Cloud Line",
-      category: "Landscapes",
-      src: "/photography/cloud-line.webp",
-      alt: "Mist settles among forested mountain ridges at dawn.",
-      width: 512,
-      height: 512,
       sample: true,
     },
     {

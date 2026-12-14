@@ -5,9 +5,11 @@ import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { flushSync } from "react-dom";
 import { useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { photoCategories, type PhotoCategory, type PhotoCollection, type Photograph } from "../../content/photography";
+import { MasonryList } from "./masonry-list";
 
 const subscribe = () => () => {};
 const photoSizes = "(max-width: 32rem) 91vw, (max-width: 56rem) 44vw, (max-width: 86rem) 30vw, 392px";
+const widePhotoSizes = "(max-width: 56rem) 91vw, (max-width: 86rem) 63vw, 820px";
 
 type PhotoSelection = { photos: readonly Photograph[]; index: number };
 
@@ -15,6 +17,7 @@ function PhotoTile({ photo, onOpen }: {
   photo: Photograph;
   onOpen: (event: MouseEvent<HTMLAnchorElement>) => void;
 }) {
+  const landscape = photo.width > photo.height;
   const exposure = [
     ["Aperture", photo.exposure?.aperture],
     ["ISO", photo.exposure?.iso],
@@ -22,9 +25,9 @@ function PhotoTile({ photo, onOpen }: {
   ].filter(([, value]) => value !== undefined);
 
   return (
-    <li className="photo-tile">
+    <li className="photo-tile" data-wide={landscape ? "" : undefined}>
       <a href={photo.src} aria-label={`View ${photo.title}`} onClick={onOpen}>
-        <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes={photoSizes} />
+        <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes={landscape ? widePhotoSizes : photoSizes} />
       </a>
       {exposure.length > 0 && (
         <dl className="photo-exposure">
@@ -41,18 +44,18 @@ function PhotoMosaic({ photos, label, onOpen }: {
   onOpen: (event: MouseEvent<HTMLAnchorElement>, photos: readonly Photograph[], index: number) => void;
 }) {
   return (
-    <ul className="photo-mosaic" role="list" aria-label={label}>
+    <MasonryList label={label}>
       {photos.map((photo, index) => (
         <PhotoTile key={photo.id} photo={photo} onOpen={(event) => onOpen(event, photos, index)} />
       ))}
-    </ul>
+    </MasonryList>
   );
 }
 
 function CollectionCover({ cover, title, count }: { cover: Photograph; title: string; count: number }) {
   return (
     <>
-      <Image src={cover.src} alt="" width={cover.width} height={cover.height} sizes={photoSizes} />
+      <Image src={cover.src} alt="" width={cover.width} height={cover.height} sizes={cover.width > cover.height ? widePhotoSizes : photoSizes} />
       <span className="photo-collection-caption">
         <span>{title}<small>{count} {count === 1 ? "photo" : "photos"}</small></span>
         <ArrowUpRight size={18} aria-hidden="true" />
@@ -119,13 +122,14 @@ export function PhotoGallery({ photos, collections }: { photos: readonly Photogr
       <section className="container photo-collections" id="collections" aria-labelledby="photo-collections-title">
         <h2 id="photo-collections-title">Collections</h2>
         {availableCollections.length > 0 && (
-          <ul className="photo-mosaic" role="list" aria-label="Collection covers">
+          <MasonryList label="Collection covers">
             {availableCollections.map((collection) => {
               const { title, photos: albumPhotos } = collection;
-              const cover = <CollectionCover cover={albumPhotos[0]} title={title} count={albumPhotos.length} />;
+              const coverPhoto = albumPhotos[0];
+              const cover = <CollectionCover cover={coverPhoto} title={title} count={albumPhotos.length} />;
 
               return (
-                <li key={title}>
+                <li key={title} data-wide={coverPhoto.width > coverPhoto.height ? "" : undefined}>
                   {interactive ? (
                     <button type="button" className="photo-collection-cover" aria-haspopup="dialog" onClick={() => openAlbum(collection)}>
                       {cover}
@@ -139,7 +143,7 @@ export function PhotoGallery({ photos, collections }: { photos: readonly Photogr
                 </li>
               );
             })}
-          </ul>
+          </MasonryList>
         )}
         {pendingCollections.length > 0 && (
           <ul className="photo-collection-pending" role="list" aria-label="Upcoming collections">
