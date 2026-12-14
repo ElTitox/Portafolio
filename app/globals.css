@@ -20,7 +20,14 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
   text-transform: uppercase;
 }
 .panel { border: 1px solid var(--color-border); border-radius: 1rem; background: var(--color-surface); }
-.site-header { position: sticky; top: 0; z-index: 5; pointer-events: none; }
+.site-header {
+  --header-resize-time: .48s;
+  --header-resize-ease: cubic-bezier(.24, .76, .28, 1);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  pointer-events: none;
+}
 .header-shell {
   position: relative;
   width: 100%;
@@ -30,7 +37,7 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
   background: color-mix(in srgb, var(--color-background) 84%, transparent);
   backdrop-filter: blur(16px) saturate(1.12);
   pointer-events: auto;
-  transition: width .36s cubic-bezier(.22, .75, .25, 1), transform .36s cubic-bezier(.22, .75, .25, 1), border-radius .3s ease, box-shadow .3s ease;
+  transition: width var(--header-resize-time) var(--header-resize-ease), transform var(--header-resize-time) var(--header-resize-ease), border-radius var(--header-resize-time) ease, box-shadow var(--header-resize-time) ease;
 }
 .site-header[data-compact=true] .header-shell {
   width: min(calc(100% - 1.5rem), max(86%, 53rem), 64rem);
@@ -39,11 +46,16 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
   border-radius: 3rem;
   box-shadow: 0 8px 26px #080b0921;
 }
-.header-inner { min-height: 4.5rem; display: flex; align-items: center; gap: clamp(.55rem, 1.8vw, 1.65rem); }
+.header-inner { min-height: 4.5rem; display: flex; align-items: center; gap: clamp(.55rem, 1.8vw, 1.65rem); transition: width var(--header-resize-time) var(--header-resize-ease); }
 .site-header[data-compact=true] .header-inner { width: calc(100% - 2 * clamp(.65rem, 2vw, 1.25rem)); }
 .header-links { display: flex; align-items: center; gap: inherit; }
 .header-menu-toggle { display: none; }
-.wordmark { font: 560 2.5rem/.9 var(--font-serif); letter-spacing: -.075em; text-decoration: none; }
+.wordmark {
+  margin-inline-end: clamp(.3rem, .65vw, .65rem);
+  font: 560 clamp(1.85rem, 3vw, 2.15rem)/.9 var(--font-serif);
+  letter-spacing: -.075em;
+  text-decoration: none;
+}
 .portfolio-switch {
   position: relative;
   isolation: isolate;

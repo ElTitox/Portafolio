@@ -9,11 +9,29 @@ import { ProjectIndex } from "./components/project-index";
 import { MatrixTrail } from "./components/matrix-trail";
 
 const profileHighlights = [
-  { icon: Blocks, value: projects.length, label: "Documented projects" },
   { icon: GraduationCap, value: "UTP", label: "Software engineering student" },
   { icon: PanelsTopLeft, value: "Platform lead", label: "AthlonX" },
   { icon: CircuitBoard, value: "Web & hardware", label: "Areas of work" },
 ];
+
+async function getPublicRepositoryCount() {
+  const account = new URL(profile.github).pathname.replace(/^\/+|\/+$/g, "");
+
+  try {
+    const response = await fetch(`https://api.github.com/users/${encodeURIComponent(account)}`, {
+      headers: { Accept: "application/vnd.github+json" },
+      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(4500),
+    });
+    if (!response.ok) return null;
+
+    const profileData: { public_repos?: unknown } = await response.json();
+    const count = profileData.public_repos;
+    return typeof count === "number" && Number.isInteger(count) && count >= 0 ? count : null;
+  } catch {
+    return null;
+  }
+}
 
 const capabilities = [
   { icon: PanelsTopLeft, title: "Web development", text: "Build web interfaces with React and Next.js, from page layout to sign-in flows." },
@@ -33,7 +51,17 @@ const steps = [
   { icon: Rocket, title: "Deliver", text: "Verify the result and document how to use it or keep building." },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const repositoryCount = await getPublicRepositoryCount();
+  const highlights = [
+    {
+      icon: Blocks,
+      value: repositoryCount ?? projects.length,
+      label: repositoryCount === null ? "Documented projects" : "Public GitHub repositories",
+    },
+    ...profileHighlights,
+  ];
+
   return (
     <>
       <MatrixTrail />
@@ -61,7 +89,7 @@ export default function Home() {
         </section>
 
         <ul className="profile-highlights panel" aria-label="Profile highlights">
-          {profileHighlights.map(({ icon: Icon, value, label }) => (
+          {highlights.map(({ icon: Icon, value, label }) => (
             <li key={label}><Icon size={22} strokeWidth={1.5} aria-hidden="true" /><strong>{value}</strong><span className="micro">{label}</span></li>
           ))}
         </ul>

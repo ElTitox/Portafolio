@@ -12,7 +12,7 @@ export type PhotoImage = {
 export type Photograph = PhotoImage & {
   id: string;
   title: string;
-  category: PhotoCategory;
+  category?: PhotoCategory;
   sample?: boolean;
   exposure?: { aperture?: string; iso?: number; shutterSpeed?: string };
 };
@@ -23,7 +23,7 @@ export const photography: {
   instagram: { name: string; url: string };
   hero: PhotoImage;
   photos: readonly Photograph[];
-  collections: readonly { id: string; title: string; photoIds: readonly string[] }[];
+  collectionCategories: Readonly<Partial<Record<string, PhotoCategory>>>;
 } = {
   instagram: { name: "Snaps by Jace", url: "https://www.instagram.com/snapzbyjazze/" },
   hero: {
@@ -94,11 +94,5 @@ export const photography: {
       sample: true,
     },
   ],
-  collections: [
-    { id: "fgc-2025", title: "FGC 2025", photoIds: [] },
-    { id: "landscapes", title: "Landscapes", photoIds: ["cloud-line", "pacific-tide"] },
-    { id: "japan", title: "Japan", photoIds: [] },
-    { id: "panama-city", title: "Panama City", photoIds: [] },
-    { id: "chiriqui", title: "Chiriquí", photoIds: [] },
-  ],
+  collectionCategories: { "FGC 2025": "Portraits" },
 };

@@ -40,9 +40,9 @@ Edita `content/portfolio.ts` para cambiar las fichas, los perfiles profesionales
 
 ### Photography
 
-1. Abre la carpeta de [subidas en GitHub](https://github.com/ElTitox/Portafolio/tree/main/public/photography/uploads) y entra en `portraits`, `landscapes` o `sports`.
-2. Pulsa **Add file → Upload files**, arrastra tus JPG, PNG, WebP o AVIF y confirma con **Commit changes** en `main`. Vercel actualiza la galería después de cada subida. Si subes tus primeras fotos, reemplazan las muestras de la galería.
-3. Para agrupar fotos, sube los archivos dentro de una subcarpeta con el nombre de la colección. Por ejemplo, `landscapes/japan` y `portraits/japan` comparten el álbum **Japan**. `landscapes` ya tiene carpetas para Japan, Panama City y Chiriquí. Puedes crear otra con **Add file → Create new file** usando un nombre como `mi-album/.gitkeep` y luego subir las fotos a `mi-album`.
+1. Para **Gallery**, sube fotos a `portraits`, `landscapes` o `sports`. Cada filtro muestra hasta 10 fotos. Hasta que haya fotos en esas carpetas, la galería muestra una selección de las colecciones. [Carpetas de subida en GitHub](https://github.com/ElTitox/Portafolio/tree/main/public/photography/uploads)
+2. En la carpeta elegida, pulsa **Add file → Upload files**, arrastra tus JPG, PNG, WebP o AVIF y confirma con **Commit changes** en `main`. Vercel actualiza la galería después de cada subida.
+3. Para **Collections**, pon todas las fotos de cada álbum en una carpeta con su nombre, por ejemplo `Collections/FGC 2025`. El álbum muestra todas las fotos de la carpeta. Puedes crear otro con **Add file → Create new file** usando un nombre como `Mi álbum/.gitkeep` dentro de `Collections` y luego subir las fotos a `Mi álbum`.
 4. Para cambiar la portada, deja una sola imagen panorámica en `cover`. Mientras esté vacía se usa la portada de muestra.
 
 Usa nombres descriptivos como `niebla-en-boquete.jpg`. La página usa el nombre para identificar cada foto y adapta las miniaturas a la pantalla. Al abrir una foto se reutiliza la miniatura de la galería. GitHub permite hasta 25 MiB por archivo subido desde su interfaz web.

@@ -223,7 +223,7 @@ summary.photo-collection-cover::-webkit-details-marker { display: none; }
   overflow: visible;
   border: 0;
   background: transparent;
-  color: #f7f4ed;
+  color: #202820;
 }
 .photo-preview-dialog::backdrop {
   background: #0a0e0abb;
@@ -240,27 +240,34 @@ summary.photo-collection-cover::-webkit-details-marker { display: none; }
 }
 .photo-preview-frame img { display: block; width: 100%; height: auto; }
 .photo-preview-caption {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 2rem 1rem .8rem;
-  background: linear-gradient(transparent, #0a0d0ad9);
-  pointer-events: none;
-  animation: photo-preview-caption-in .28s ease .11s both;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .55rem;
+  min-height: 3rem;
+  padding: .15rem .5rem .15rem .8rem;
+  border-top: 1px solid #20282012;
+  background: #fff;
 }
-.photo-preview-caption small { display: block; font-size: .72rem; }
+.photo-preview-meta { min-width: 0; }
+.photo-preview-meta small { display: block; font-size: .72rem; }
 .photo-preview-caption .photo-exposure + small { margin-top: .25rem; }
-@keyframes photo-preview-caption-in { from { opacity: 0; translate: 0 .6rem; } to { opacity: 1; translate: none; } }
-.photo-preview-dialog[data-closing] .photo-preview-caption { visibility: hidden; }
-.photo-preview-close {
-  position: absolute;
-  top: .6rem;
-  right: .6rem;
-  z-index: 1;
-  border-color: #f7f4ed40;
-  background: #0a0d0abf;
+.photo-preview-controls { display: flex; flex: none; gap: .15rem; margin-inline-start: auto; }
+.photo-preview-controls button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: .35rem;
+  background: transparent;
+  color: inherit;
 }
-.photo-preview-close:hover { background: #0a0d0a; }
-.photo-preview-close:focus-visible { outline-offset: -4px; outline-color: #f7f4ed; }
+.photo-preview-controls button:not(:disabled):hover { background: #f0f2ef; }
+.photo-preview-controls button:disabled { color: #7b827a; cursor: default; }
+.photo-preview-controls button:focus-visible { outline-offset: -3px; }
+.photo-preview-dialog[data-closing] .photo-preview-caption { opacity: 0; transition: opacity .12s ease; }
 
 .photo-footer {
   color-scheme: dark;

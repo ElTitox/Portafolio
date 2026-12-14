@@ -14,7 +14,6 @@ import {
 const uploadRoot = path.join(process.cwd(), "public", "photography", "uploads");
 const imageExtension = /\.(jpe?g|png|webp|avif)$/i;
 
-type UploadedPhoto = { photo: Photograph; album?: string };
 type PhotoDetails = { title?: string; alt?: string } & NonNullable<Photograph["exposure"]>;
 
 async function listDirectory(segments: string[]) {
@@ -109,27 +108,25 @@ async function readPhoto(segments: string[], details?: PhotoDetails): Promise<(P
   }
 }
 
-async function readCategory(category: PhotoCategory): Promise<UploadedPhoto[]> {
-  const folder = category.toLowerCase();
-  const entries = await listDirectory([folder]);
-  const details = await readDetails([folder]);
-  const paths = (await Promise.all(entries.map(async (entry) => {
-    if (entry.isDirectory()) {
-      const files = await listDirectory([folder, entry.name]);
-      const albumDetails = await readDetails([folder, entry.name]);
-      return files.filter((file) => file.isFile() && imageExtension.test(file.name))
-        .map((file) => ({ segments: [folder, entry.name, file.name], album: entry.name.toLowerCase(), details: albumDetails.get(file.name) }));
-    }
-    if (entry.isFile() && imageExtension.test(entry.name)) return [{ segments: [folder, entry.name], album: undefined, details: details.get(entry.name) }];
-    return [];
-  }))).flat();
+async function readPhotoFolder(folder: string[], category?: PhotoCategory): Promise<Photograph[]> {
+  const [entries, details] = await Promise.all([listDirectory(folder), readDetails(folder)]);
+  const photos: Photograph[] = [];
 
-  const uploads: UploadedPhoto[] = [];
-  for (const entry of paths) {
-    const image = await readPhoto(entry.segments, entry.details);
-    if (image) uploads.push({ photo: { ...image, id: image.src, category }, album: entry.album });
+  for (const entry of entries) {
+    if (!entry.isFile() || !imageExtension.test(entry.name)) continue;
+    const image = await readPhoto([...folder, entry.name], details.get(entry.name));
+    if (image) photos.push({ ...image, id: image.src, category });
   }
-  return uploads;
+  return photos;
+}
+
+async function readCollections(): Promise<PhotoCollection[]> {
+  const directories = await listDirectory(["Collections"]);
+  const collections = await Promise.all(directories.filter((entry) => entry.isDirectory()).map(async ({ name }) => {
+    const category = Object.hasOwn(photography.collectionCategories, name) ? photography.collectionCategories[name] : undefined;
+    return { title: name, photos: await readPhotoFolder(["Collections", name], category) };
+  }));
+  return collections.filter(({ photos }) => photos.length > 0);
 }
 
 async function readCover(): Promise<PhotoImage> {
@@ -144,22 +141,13 @@ async function readCover(): Promise<PhotoImage> {
 }
 
 export async function loadPhotography() {
-  const [hero, ...categories] = await Promise.all([readCover(), ...photoCategories.map(readCategory)]);
-  const uploads = categories.flat();
-  const photos = uploads.length > 0
-    ? [...photography.photos.filter((photo) => !photo.sample), ...uploads.map(({ photo }) => photo)]
-    : photography.photos;
-  const byId = new Map(photos.map((photo) => [photo.id, photo]));
-  const collections = new Map<string, PhotoCollection>(photography.collections.map(({ id, title, photoIds }) => [id, {
-    title,
-    photos: photoIds.flatMap((photoId) => byId.get(photoId) ?? []),
-  }]));
+  const [hero, collections, ...categories] = await Promise.all([
+    readCover(),
+    readCollections(),
+    ...photoCategories.map((category) => readPhotoFolder([category.toLowerCase()], category)),
+  ]);
+  const individual = [...photography.photos.filter((photo) => !photo.sample), ...categories.flat()];
+  const photos = individual.length > 0 ? individual : collections.flatMap((collection) => collection.photos);
 
-  for (const { photo, album } of uploads) {
-    if (!album) continue;
-    const existing = collections.get(album);
-    collections.set(album, { title: existing?.title ?? titleFromFilename(album), photos: [...(existing?.photos ?? []), photo] });
-  }
-
-  return { hero, photos, collections: [...collections.values()] };
+  return { hero, photos: photos.length > 0 ? photos : photography.photos, collections };
 }
