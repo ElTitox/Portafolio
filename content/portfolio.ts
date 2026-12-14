@@ -10,9 +10,10 @@ export const profile = {
   specialty: "Software Engineering & Robotics",
   introduction:
     "I study Software Engineering at the Technological University of Panama and build robots, embedded systems, and web applications.",
-  bio: "I’ve studied Software Engineering at the Technological University of Panama (UTP) since 2026. I also volunteered with FUNDESTEAM as a LEGO Mindstorms programming tutor.",
+  bio: "I like problems I can untangle by building and testing, whether it’s getting a sensor to behave or making a daily workflow easier. At AthlonX, I write code with the team and lead the development of our platform for players and coaches.",
   github: "https://github.com/ElTitox",
   linkedin: "https://www.linkedin.com/in/eltitox/",
+  email: "jose.gutierrez31.work@gmail.com",
 };
 
 export const firstGlobalResults =
@@ -33,6 +34,7 @@ export type Project = {
   role: string;
   technologies: readonly string[];
   repository?: string;
+  website?: string;
   cover?:
     | { kind: "photo"; src: string; alt: string; credit?: string }
     | { kind: "competition" | "app"; title: string; caption: string };
@@ -178,7 +180,7 @@ export const projects: readonly Project[] = [
     description: "A sports team platform for organizing training, tracking attendance, and reviewing player performance.",
     role: "Team programmer and platform lead",
     technologies: ["Next.js", "React", "TypeScript", "Supabase"],
-    repository: "https://github.com/AthlonX-Team/AthlonX",
+    website: "https://athlonx.world/",
     sections: [
       {
         title: "What the team is building",

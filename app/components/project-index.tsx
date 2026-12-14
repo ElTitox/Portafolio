@@ -95,8 +95,10 @@ export function ProjectIndex() {
           <p className="dialog-tools">{selected.technologies.join(" · ")}</p>
           <div className="project-actions">
             <Link className="button" href={`/projects/${selected.slug}`}>Read case study <ArrowUpRight size={16} aria-hidden="true" /></Link>
-            {selected.repository && (
-              <a className="quiet-link" href={selected.repository}>View on GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
+            {(selected.website || selected.repository) && (
+              <a className="quiet-link" href={selected.website ?? selected.repository}>
+                {selected.website ? "Visit website" : "View on GitHub"} <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
             )}
           </div>
         </div>}

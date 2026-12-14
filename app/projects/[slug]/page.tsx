@@ -28,6 +28,7 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) notFound();
 
   const isFirstGlobal = slug === "first-global-2025";
+  const externalUrl = project.website ?? project.repository;
 
   return (
     <>
@@ -70,10 +71,12 @@ export default async function ProjectPage({ params }: Props) {
             </section>
           ))}
         </div>
-        {(project.repository || isFirstGlobal) && (
+        {(externalUrl || isFirstGlobal) && (
           <div className="project-actions">
-            {project.repository && (
-              <a className="button" href={project.repository}>View on GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
+            {externalUrl && (
+              <a className="button" href={externalUrl}>
+                {project.website ? "Visit website" : "View on GitHub"} <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
             )}
             {isFirstGlobal && <a href={firstGlobalResults}>See the official results</a>}
           </div>

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, BriefcaseBusiness, GitBranch, MapPin } from "lucide-react";
+import { BriefcaseBusiness, GitBranch, Mail, MapPin } from "lucide-react";
 import "@fontsource/anton/latin-400.css";
 import "@fontsource-variable/cormorant-garamond";
 import "@fontsource-variable/geist";
 import { profile } from "../content/portfolio";
+import { ContactButton } from "./components/contact-button";
 import "./globals.css";
 
 const description = "José Gutiérrez’s portfolio of robotics, embedded systems, and web development projects.";
@@ -25,11 +26,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <div className="contact-banner panel">
             <h2>Let’s create<br />something<br />extraordinary<span aria-hidden="true"> ✦</span></h2>
             <div className="contact-action">
-              <p>I’m open to freelance projects, collaborations and opportunities in software engineering.</p>
-              <a className="button" href={profile.linkedin}>Let’s work together <ArrowUpRight size={16} aria-hidden="true" /></a>
+              <p>I’m open to freelance projects, collaborations and new opportunities.</p>
+              <ContactButton label="Let’s work together" />
             </div>
             <ul className="contact-links">
               <li><a href={profile.linkedin}><BriefcaseBusiness size={17} aria-hidden="true" /> LinkedIn</a></li>
+              <li><a href={`mailto:${profile.email}`}><Mail size={17} aria-hidden="true" /> Email</a></li>
               <li><a href={profile.github}><GitBranch size={17} aria-hidden="true" /> GitHub</a></li>
               <li><MapPin size={17} aria-hidden="true" /> {profile.location}</li>
             </ul>
