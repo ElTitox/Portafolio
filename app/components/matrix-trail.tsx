@@ -5,8 +5,8 @@ import { useEffect, useRef } from "react";
 const characters = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ<>+-=/";
 const cellWidth = 17;
 const cellHeight = 20;
-const trailDuration = 1100;
-const brushRadius = 82;
+const trailDuration = 880;
+const brushRadius = 70;
 
 type Cell = {
   character: string;

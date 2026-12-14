@@ -68,7 +68,7 @@ export function PortfolioSwitch({ pathname }: { pathname: string }) {
         setDestination(null);
         inProgress.current = false;
       });
-    }, 140);
+    }, 96);
   }
 
   return (

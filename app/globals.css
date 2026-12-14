@@ -301,19 +301,26 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
     mix-blend-mode: normal;
   }
   :root[data-portfolio-transition]::view-transition-new(root) {
-    animation: liquid-reveal .78s cubic-bezier(.42, .06, .21, 1) both;
+    animation:
+      liquid-reveal .82s cubic-bezier(.48, .04, .4, 1) both,
+      liquid-droplets .66s cubic-bezier(.42, .07, .42, 1) .12s both;
     mix-blend-mode: normal;
     mask-image:
-      radial-gradient(ellipse var(--liquid-radius) calc(var(--liquid-radius) * .93) at var(--liquid-x, 50%) var(--liquid-y, 0%), #000 98%, transparent),
-      radial-gradient(ellipse var(--liquid-droplet) calc(var(--liquid-droplet) * 1.23) at 65% 25%, #000 97%, transparent),
-      radial-gradient(circle calc(var(--liquid-droplet) * .86) at 80% 73%, #000 97%, transparent),
-      radial-gradient(circle calc(var(--liquid-droplet) * .64) at 21% 79%, #000 97%, transparent);
+      radial-gradient(
+        ellipse var(--liquid-radius) calc(var(--liquid-radius) * .93) at var(--liquid-x, 50%) var(--liquid-y, 0%),
+        #000 max(0px, calc(var(--liquid-radius) - 24px)), transparent
+      ),
+      radial-gradient(ellipse var(--liquid-droplet) calc(var(--liquid-droplet) * 1.23) at 65% 25%, #000 94%, transparent),
+      radial-gradient(circle calc(var(--liquid-droplet) * .86) at 80% 73%, #000 93%, transparent),
+      radial-gradient(circle calc(var(--liquid-droplet) * .64) at 21% 79%, #000 93%, transparent);
   }
   @keyframes liquid-reveal {
-    0% { --liquid-radius: 1px; --liquid-droplet: 0px; }
-    26% { --liquid-radius: 16vmax; --liquid-droplet: .8vmax; }
-    62% { --liquid-radius: 62vmax; --liquid-droplet: 29vmax; }
-    100% { --liquid-radius: 155vmax; --liquid-droplet: 95vmax; }
+    from { --liquid-radius: 1px; }
+    to { --liquid-radius: 145vmax; }
+  }
+  @keyframes liquid-droplets {
+    from { --liquid-droplet: 0px; }
+    to { --liquid-droplet: 72vmax; }
   }
 }
 
